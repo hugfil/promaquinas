@@ -43,7 +43,7 @@ const temLegendas = itens.some((m) => m.legenda);
             data-poster={m.poster ? u(m.poster) : ''}
             data-alt={alt(m, i)}
             data-legenda={m.legenda ?? ''}
-            aria-label={folheto ? `${i === 0 && itens.length > 1 ? itens.length + ' páginas ' : ''}Ampliar: ${alt(m, i)}` : m.tipo === 'imagem' ? undefined : alt(m, i)}
+            aria-label={folheto ? `${i === 0 && m.tipo === 'pdf' && itens.length === 1 ? 'PDF ' : ''}${i === 0 && itens.length > 1 ? itens.length + ' páginas ' : ''}Ampliar ${alt(m, i)}` : m.tipo === 'imagem' ? undefined : alt(m, i)}
           >
             {m.tipo === 'imagem' && <img loading="lazy" decoding="async" src={u(m.src)} alt={alt(m, i)} width={m.dim?.width} height={m.dim?.height} />}
             {m.tipo !== 'imagem' && m.miniatura && <img loading="lazy" decoding="async" src={m.miniatura} alt="" width={m.dim?.width} height={m.dim?.height} />}

@@ -2,6 +2,9 @@
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
+import montserratLatim from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import interLatim from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import manropeLatim from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { campanhasAtivas } from '../lib/campanhas';
 import { u, data } from '../lib/url';
@@ -46,6 +49,8 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tipos de letra pedidos logo no início: evita que a página "salte" quando chegam -->
+    {[montserratLatim, interLatim, manropeLatim].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <title>{titulo} | Promaquinas</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonical} />
