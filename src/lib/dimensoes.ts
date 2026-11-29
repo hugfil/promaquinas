@@ -6,6 +6,14 @@ export function dimensoes(caminho?: string): { width: number; height: number } |
   if (!caminho) return undefined;
   try {
     const b = readFileSync('./public' + (caminho.startsWith('/') ? caminho : '/' + caminho));
+    // SVG: usa o viewBox (ou width/height)
+    if (/\.svg$/i.test(caminho)) {
+      const t = b.toString('utf8', 0, 2000);
+      const vb = t.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+      if (vb) return { width: Math.round(parseFloat(vb[1])), height: Math.round(parseFloat(vb[2])) };
+      const w = t.match(/<svg[^>]*\swidth\s*=\s*["']([\d.]+)/i), h = t.match(/<svg[^>]*\sheight\s*=\s*["']([\d.]+)/i);
+      return w && h ? { width: Math.round(parseFloat(w[1])), height: Math.round(parseFloat(h[1])) } : undefined;
+    }
     // PNG
     if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
     // JPEG: procura o marcador SOFn
