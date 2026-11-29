@@ -100,7 +100,7 @@ header.topo nav a.nav-cta[aria-current] { color: var(--verde); background: #fff;
 .hero-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 @media (min-width: 768px) { .hero-fundo { inset: auto; left: 0; top: -50%; height: 150%; } } /* margem para o efeito parallax */
 @media (max-width: 767px) { .hero-fundo { object-position: 10% center; } } /* no telemóvel o poster mostra o lado esquerdo, onde estão o rapaz e o robot */
-.hero-video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(22, 58, 45, .6), rgba(22, 58, 45, .82)); }
+.hero-video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(22, 58, 45, .42), rgba(22, 58, 45, .68)); }
 .hero-texto { position: relative; z-index: 1; }
 .hero-pausa { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 2; width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; cursor: pointer; opacity: .75; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .2s, background .2s, color .2s, border-color .2s, transform .2s ease-out; --anel: rgba(255, 255, 255, .9); --trilho: rgba(255, 255, 255, .22); }
 /* Anel fino à volta do botão: progresso do vídeo */
