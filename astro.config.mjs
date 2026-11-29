@@ -9,4 +9,8 @@ export default defineConfig({
     '/robots/automower-305': '/robots/automower-305e-nera/',
     '/robots/automower-310-mark-ii': '/robots/automower-310e-nera/',
   },
+  // O PDF.js (visualizador do folheto) é grande, mas só é descarregado quando alguém abre um PDF.
+  vite: {
+    build: { chunkSizeWarningLimit: 1500 },
+  },
 });
