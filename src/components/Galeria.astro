@@ -1,5 +1,6 @@
 ---
 import { u } from '../lib/url';
+import { dimensoes } from '../lib/dimensoes';
 import { resolverMidia, capaYoutube, type ItemGaleria } from '../lib/media';
 
 interface Props { imagens: ItemGaleria[]; nome: string; titulo?: string; semTitulo?: boolean; nivel?: 2 | 3; variante?: 'galeria' | 'folheto'; id?: string; }
@@ -10,7 +11,9 @@ const Titulo = nivel === 3 ? 'h3' : 'h2'; // nas campanhas o título fica um ní
 const itens = await Promise.all(imagens.map(async (item) => {
   const m = resolverMidia(item);
   const miniatura = m.poster ? u(m.poster) : m.tipo === 'youtube' && m.id ? await capaYoutube(m.id) : undefined;
-  return { ...m, miniatura };
+  // No folheto as imagens têm altura automática: com width/height o espaço fica reservado antes de carregar
+  const dim = folheto ? dimensoes(m.tipo === 'imagem' ? m.src : m.poster) : undefined;
+  return { ...m, miniatura, dim };
 }));
 const varias = itens.length > 1;
 const temVideo = itens.some((m) => m.tipo === 'video' || m.tipo === 'youtube');
@@ -42,8 +45,8 @@ const temLegendas = itens.some((m) => m.legenda);
             data-legenda={m.legenda ?? ''}
             aria-label={folheto ? `${i === 0 && itens.length > 1 ? itens.length + ' páginas ' : ''}Ampliar: ${alt(m, i)}` : m.tipo === 'imagem' ? undefined : alt(m, i)}
           >
-            {m.tipo === 'imagem' && <img loading="lazy" decoding="async" src={u(m.src)} alt={alt(m, i)} />}
-            {m.tipo !== 'imagem' && m.miniatura && <img loading="lazy" decoding="async" src={m.miniatura} alt="" />}
+            {m.tipo === 'imagem' && <img loading="lazy" decoding="async" src={u(m.src)} alt={alt(m, i)} width={m.dim?.width} height={m.dim?.height} />}
+            {m.tipo !== 'imagem' && m.miniatura && <img loading="lazy" decoding="async" src={m.miniatura} alt="" width={m.dim?.width} height={m.dim?.height} />}
             {m.tipo !== 'imagem' && !m.miniatura && (m.tipo === 'pdf'
               ? <span class="galeria-tile galeria-tile-pdf" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M14 3v5h5M9 13h6M9 16.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg><b>PDF</b></span>
               : <span class="galeria-tile" aria-hidden="true"></span>)}

@@ -1,6 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import { u } from '../lib/url';
+import { dimensoes } from '../lib/dimensoes';
 
 interface Props { variante?: 'cabecalho' | 'rodape'; }
 const { variante = 'cabecalho' } = Astro.props;
@@ -10,8 +11,9 @@ const { variante = 'cabecalho' } = Astro.props;
 //   public/imagens/logo-nome-rodape.svg     (só no rodapé)
 //   public/imagens/logo-nome.svg            (nos dois, se não houver um específico)
 const nome = ['/imagens/logo-nome-' + variante + '.svg', '/imagens/logo-nome.svg'].find((p) => existsSync('./public' + p));
+const dimNome = nome ? dimensoes(nome) : undefined;
 ---
 <span class="logo">
   <img class="logo-icone" src={u('/imagens/logo-icone-' + variante + '.svg')} alt={nome ? '' : 'Promaquinas'} width="259" height="259" />
-  {nome && <img class="logo-nome" src={u(nome)} alt="Promaquinas" />}
+  {nome && <img class="logo-nome" src={u(nome)} alt="Promaquinas" width={dimNome?.width} height={dimNome?.height} />}
 </span>
