@@ -7,6 +7,7 @@ import EmCampanha from '../../components/EmCampanha.astro';
 import Preco from '../../components/Preco.astro';
 import { produtosEmCampanha } from '../../lib/campanhas';
 import NomeMarca from '../../components/NomeMarca.astro';
+import { dimensoes } from '../../lib/dimensoes';
 
 export async function getStaticPaths() {
   const robots = await getCollection('robots');
@@ -16,6 +17,7 @@ const { robot } = Astro.props;
 const { Content } = await render(robot);
 const d = robot.data;
 const descricao = `${d.resumo.replace(/[.\s]+$/, '')}. Robot corta-relva ${d.marca} até ${d.areaMaxima} m². Peça orçamento à Promaquinas.`;
+const dim = dimensoes(d.imagem);
 const emCampanha = (await produtosEmCampanha()).has('robots/' + robot.id);
 ---
 <Base titulo={`${d.nome}, robot corta-relva ${d.marca}`} descricao={descricao} imagem={d.imagem}>
@@ -24,7 +26,7 @@ const emCampanha = (await produtosEmCampanha()).has('robots/' + robot.id);
     {emCampanha && <p class="pill-ficha"><EmCampanha /></p>}
     <h1><NomeMarca texto={d.nome} /></h1>
     <p>{d.resumo}</p>
-    {d.imagem && <img src={u(d.imagem)} alt={d.nome} style="max-width:100%;border-radius:6px" />}
+    {d.imagem && <img src={u(d.imagem)} alt={d.nome} width={dim?.width} height={dim?.height} style="max-width:100%;height:auto;border-radius:6px" />}
     <h2>Ficha técnica</h2>
     <table class="ficha">
       <tbody>
