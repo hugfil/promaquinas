@@ -40,7 +40,7 @@ const temLegendas = itens.some((m) => m.legenda);
             data-poster={m.poster ? u(m.poster) : ''}
             data-alt={alt(m, i)}
             data-legenda={m.legenda ?? ''}
-            aria-label={folheto ? `Ampliar: ${alt(m, i)}` : m.tipo === 'imagem' ? undefined : alt(m, i)}
+            aria-label={folheto ? `${i === 0 && itens.length > 1 ? itens.length + ' páginas ' : ''}Ampliar: ${alt(m, i)}` : m.tipo === 'imagem' ? undefined : alt(m, i)}
           >
             {m.tipo === 'imagem' && <img loading="lazy" decoding="async" src={u(m.src)} alt={alt(m, i)} />}
             {m.tipo !== 'imagem' && m.miniatura && <img loading="lazy" decoding="async" src={m.miniatura} alt="" />}
@@ -74,7 +74,7 @@ const temLegendas = itens.some((m) => m.legenda);
         <svg class="ic-menos" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M16 16l4.5 4.5M8.5 11h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
       </button>
       {temPdf && (
-        <a class="galeria-pdf-link" hidden target="_blank" rel="noopener" aria-label="Abrir o PDF num novo separador" title="Abrir o PDF num novo separador">
+        <a class="galeria-pdf-link" href="#" hidden target="_blank" rel="noopener" aria-label="Abrir o PDF num novo separador" title="Abrir o PDF num novo separador">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
       )}
