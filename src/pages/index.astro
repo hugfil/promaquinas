@@ -36,9 +36,8 @@ const emCampanha = await produtosEmCampanha();
     {temVideo && (
       <>
         <video class="hero-fundo" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-          poster={temPoster ? u('/imagens/hero-poster.jpg') : undefined}>
-          <source src={u('/videos/hero.mp4')} type="video/mp4" />
-        </video>
+          data-src={u('/videos/hero.mp4')}
+          poster={temPoster ? u('/imagens/hero-poster.jpg') : undefined}></video>
         <button type="button" class="hero-pausa" id="hero-pausa" aria-label="Pausar vídeo" title="Pausar vídeo">
           <svg class="ic-pausa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
           <svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
@@ -168,6 +167,12 @@ const emCampanha = await produtosEmCampanha();
     // Botão de pausa (acessibilidade) e respeito por "reduzir movimento" do sistema
     const video = document.querySelector<HTMLVideoElement>('.hero-fundo');
     const botao = document.getElementById('hero-pausa');
+    // O vídeo (2 MB) só é descarregado em ecrãs grandes e sem "poupar dados"; nos telemóveis fica a imagem do poster.
+    const carregarVideo = window.matchMedia('(min-width: 768px)').matches && !(navigator as any).connection?.saveData;
+    if (video && video.dataset.src) {
+      if (carregarVideo) { video.src = video.dataset.src; video.load(); }
+      else if (botao) botao.style.display = 'none';
+    }
     if (video && botao) {
       const atualizar = () => {
         const texto = video.paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
