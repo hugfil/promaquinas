@@ -6,7 +6,7 @@
 //  - zoom: de 1 (mundo) a 19 (rua); 16 mostra o bairro.
 export const local = {
   nome: 'Promaquinas',
-  morada: 'Av. do Casal, 94 · 4730-570 Soutelo',
+  morada: 'Av. de Casal, 94 · 4730-575 Soutelo',
   latitude: 41.613918,
   longitude: -8.433020,
   zoom: 16,
