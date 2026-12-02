@@ -8,7 +8,7 @@ import { u } from '../lib/url';
 const site = Astro.site ?? new URL('https://lojapromaquinas.com');
 const abs = (p: string) => new URL(u(p), site).href;
 
-// "Av. do Casal, 94 · 4730-570 Soutelo" -> rua, código postal e localidade
+// "Av. de Casal, 94 · 4730-575 Soutelo" -> rua, código postal e localidade
 const [rua, resto = ''] = local.morada.split('·').map((s) => s.trim());
 const m = resto.match(/^(\d{4}-\d{3})\s+(.+)$/);
 
