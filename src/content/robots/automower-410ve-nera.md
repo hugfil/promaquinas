@@ -79,5 +79,3 @@ Sim. Graças à visão por infravermelhos e à IA avançada, o robot pode deteta
 Oferece uma precisão normalmente inferior a 5 cm, podendo atingir até 2–3 cm com a estação EPOS® RS1.
 
 *Este modelo destaca-se pela sua tecnologia sem fios, inteligência artificial avançada e capacidade para grandes superfícies, sendo uma **solução premium para automatizar a manutenção do relvado** com a máxima precisão e o mínimo esforço.*
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

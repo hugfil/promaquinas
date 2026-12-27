@@ -50,5 +50,3 @@ Não há problema. Compre o módulo de conectividade 2G + 4G por apenas 99€ qu
 - **Peso**: 9 kg
 - **Conectividade**: Wi-Fi e Bluetooth
 - **Proteção**: IPX5
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

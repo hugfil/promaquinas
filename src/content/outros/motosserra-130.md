@@ -52,5 +52,3 @@ A motosserra Husqvarna 130 é uma **motosserra compacta e versátil**, concebida
 - **Emissões CO₂ EU V**: 804 g/kWh
 
 A Husqvarna 130 combina **fiabilidade, facilidade de arranque e baixa manutenção**, garantindo um desempenho duradouro mesmo em usos prolongados. A sua tecnologia avançada e o seu design ergonómico oferecem uma experiência segura, confortável e eficiente, consolidando-a como uma das **motosserras mais recomendadas para utilizadores domésticos exigentes**.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

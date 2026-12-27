@@ -60,5 +60,3 @@ A nova Husqvarna 450S é uma motosserra versátil, concebida para utilizadores q
 - **Emissões de CO₂ (EU V)**: 718 g/kWh
 
 Esta **máquina combina potência real, design robusto e ergonomia avançada**, traduzindo-se em cortes mais limpos e numa utilização confortável. A sua construção reforçada e a eficiência energética fazem dela *uma escolha sólida* para quem procura fiabilidade e elevado desempenho em cada dia de trabalho.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

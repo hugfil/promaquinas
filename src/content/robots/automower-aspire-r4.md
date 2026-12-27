@@ -46,5 +46,3 @@ O Husqvarna® AUTOMOWER® ASPIRE™ R4 é o robot corta-relva ideal para quem pr
 - **Proteção contra água**: IPX5
 
 O Husqvarna® AUTOMOWER® ASPIRE™ R4 combina design inteligente, desempenho e comodidade. Perfeito para quem procura um robot corta-relva compacto, eficiente e fácil de controlar, capaz de manter o jardim impecável durante os 7 dias da semana, sem esforço.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

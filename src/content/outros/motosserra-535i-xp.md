@@ -85,5 +85,3 @@ A tampa flip-up do tanque é fácil de abrir.
 ### Dimensões Gerais
 
 - **Peso excluindo a bateria e o equipamento de corte**: 2.6 kg
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

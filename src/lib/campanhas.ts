@@ -54,3 +54,9 @@ export async function resolverProdutos(chaves: string[], campanha: string) {
   }
   return resultado;
 }
+
+// Campanha ativa de um produto ("robots/slug" ou "produtos/slug"). Se houver várias, a que termina primeiro.
+export async function campanhaDoProduto(chave: string) {
+  const ativas = await campanhasAtivas();
+  return ativas.find((c) => c.data.produtos.some((p) => limpar(p) === chave));
+}

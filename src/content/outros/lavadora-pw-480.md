@@ -100,6 +100,3 @@ Vendido com uma mangueira de 13 m
 
 - **Vibração (ah) Vibração máx. ah**: 2.5 m/s²
 - **Vibração de mãos e braços Aeq**: 2.5 m/s²
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

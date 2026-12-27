@@ -1,0 +1,15 @@
+---
+// Nota com as datas da campanha. Só aparece enquanto o produto estiver numa campanha ativa e tiver preço de campanha.
+import { campanhaDoProduto } from '../lib/campanhas';
+
+interface Props {
+  chave: string; // "robots/slug" ou "produtos/slug"
+  precoCampanha?: number | string;
+}
+const { chave, precoCampanha } = Astro.props;
+const campanha = precoCampanha ? await campanhaDoProduto(chave) : undefined;
+const data = (d: Date) => d.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+---
+{campanha && (
+  <p><em>Preço de campanha válido de {data(campanha.data.dataInicio)} a {data(campanha.data.dataFim)}. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.</em></p>
+)}

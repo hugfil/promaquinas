@@ -36,5 +36,3 @@ A Husqvarna 365 vem equipada com uma lâmina guia de 45cm (18”) e um passo da 
 O aspeto mais impressionante do design da 365, no entanto, é que ela consegue equilibrar a potência de corte acima descrita com um comportamento soberbo e facilidade de operação. O design bem equilibrado, ergonómico, por exemplo, incorpora uma pega frontal em ângulo para uma melhor aderência e manobrabilidade extraordinária, enquanto o sistema inovador anti-vibração LowVib® da Husqvarna oferece **maior conforto e previne a fadiga** durante longos períodos de operação.
 
 Igualmente útil é a inclusão de uma série de recursos projetados para facilitar a manutenção de rotina, incluindo um sistema de limpeza de ar centrífugo e um filtro de ar de engate rápido, ajudando assim a garantir uma vida útil longa e confiável. A 365 é uma máquina resistente, mais do que capaz de suportar os rigores do uso profissional diário.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

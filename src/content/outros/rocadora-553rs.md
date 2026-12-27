@@ -94,6 +94,3 @@ O eficaz filtro de ar torna a manutenção mais barata.
 - **Peso (sem equipamento de corte)**: 8.6 kg
 - **Comprimento do tubo**: 1483 mm
 - **Diâmetro do tubo**: 28.05 mm
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*
