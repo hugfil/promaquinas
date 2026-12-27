@@ -98,6 +98,3 @@ Dentes de corte afiados e resistentes para elevada produtividade e longa duraç�
 ## Opções
 
 - Opção 522HDR75X (lâmina de 75 cm) por mais 40 €
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

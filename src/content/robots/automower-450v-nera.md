@@ -80,5 +80,3 @@ Sim. **Graças ao seu design avançado pode trabalhar em inclinações até 50%*
 Sim. Graças à visão por infravermelhos e à IA avançada, o robot pode detetar obstáculos e continuar a trabalhar mesmo em condições de pouca luz.
 
 *Este modelo destaca-se pela sua **máxima capacidade**, tecnologia sem fios e **desempenho profissional**, sendo a **solução ideal para a manutenção automatizada de grandes superfícies** com precisão, fiabilidade e esforço mínimo.*
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

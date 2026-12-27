@@ -116,5 +116,3 @@ O eficaz filtro de ar torna a manutenção mais barata.
 ## Opções
 
 - Opção [553RS](../rocadora-553rs) (a mais potente, 50,6 cc) por 629 €
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

@@ -40,6 +40,3 @@ O Husqvarna 125B é um soprador de mão a gasolina, concebido para utilizadores 
 - **Bicos incluídos**: redondo e plano
   
 O Husqvarna 125B combina **desempenho, leveza e ergonomia** num equipamento fiável e duradouro. O seu motor eficiente, aliado a um design equilibrado e a componentes de elevada qualidade, garante resultados profissionais e uma experiência de utilização confortável em qualquer tarefa de limpeza exterior.
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

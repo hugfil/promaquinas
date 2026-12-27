@@ -70,6 +70,3 @@ O fecho rápido da tampa permite poupar tempo durante a limpeza ou a troca de ve
 ### Dimensões globais
 
 - **Peso (sem combustível ou equipamento de corte)**: 2.7 kg
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

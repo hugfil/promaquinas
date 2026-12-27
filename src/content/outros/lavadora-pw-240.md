@@ -38,5 +38,3 @@ O bocal multifuncional com pressão ajustável oferece maior versatilidade, pois
 
 ### Torniquete giratório duplo e conector rápido – Maximiza a eficiência e o conforto
 A lança de pulverização possui funções de rotação dupla e conexões rápidas para mangueiras, bicos e acessórios – tudo para maximizar a sua eficiência e conforto.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

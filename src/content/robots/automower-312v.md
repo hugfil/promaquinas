@@ -80,5 +80,3 @@ Este robot destaca-se pela sua tecnologia sem fios, conectividade avançada e ca
 Aprenda a planear a instalação sem fios do corta-relva no seu jardim com a tecnologia inteligente por satélite EPOS (sistema operativo de posicionamento).
 
 Veja o guia de instalação sem fios no vídeo da galeria.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

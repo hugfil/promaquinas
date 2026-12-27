@@ -79,6 +79,3 @@ O chassis do ventilador foi concebido de modo a que o jacto de ar sai junto da p
 - **Peso**: 4,3 kg
 - **Comprimento do tubo**: 550 mm
 - **Diâmetro do tubo**: 68 mm
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

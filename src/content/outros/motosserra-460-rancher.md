@@ -71,6 +71,3 @@ Uma serra completa robusta para trabalhos de corte exigentes onde é necessária
 
 - **Nível de vibração equivalente (ahv, eq) punho esquerdo /direito**: 3,8 m/s²
 - **Nível de vibração equivalente (ahv, eq) punho esquerdo /direito**: 6,9 m/s²
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

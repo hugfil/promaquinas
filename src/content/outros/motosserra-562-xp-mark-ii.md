@@ -65,6 +65,3 @@ A Husqvarna 562 XP® Mark II é uma **motosserra de 60 cc** de **alto desempenho
 ### Emissão	
 
 - **Emissões de gases de escape (CO2 EU V)2**: 778 g/kWh
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

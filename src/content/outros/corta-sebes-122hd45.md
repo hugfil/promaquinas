@@ -81,5 +81,3 @@ A poderosa **lâmina de corte de dois gumes de 45cm** do 122 HD45, por sua vez, 
 ## Opção
 
 - Opção 122HD60 (lâmina de 60 cm e punho giratório) por mais 40 €
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

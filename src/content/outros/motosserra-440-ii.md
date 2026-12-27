@@ -48,6 +48,3 @@ A Husqvarna 440 II é uma **motosserra a gasolina leve e versátil**, concebida 
 - **Emissões de CO2 EU V**: 813 g/kWh
 
 A motosserra Husqvarna 440 II **combina desempenho profissional e facilidade de uso**, sendo perfeita tanto para utilizadores domésticos como para quem procura uma ferramenta fiável e potente para trabalhos frequentes de corte. O seu equilíbrio entre potência, baixo peso e tecnologia avançada torna-a numa das motosserras mais completas da sua categoria.
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

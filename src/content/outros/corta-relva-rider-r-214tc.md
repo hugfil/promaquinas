@@ -89,6 +89,3 @@ Com a aplicação inteligente Husqvarna Connect, tem acesso fácil a dicas útei
 ### Posição de manutenção 
 
 A plataforma de corte pode ser inclinada para cima para a posição de manutenção para facilitar o acesso durante a limpeza ou manutenção.
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

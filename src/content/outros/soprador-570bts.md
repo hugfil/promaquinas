@@ -102,5 +102,3 @@ A pega pode ser ajustada e dispõe de inserções de borracha para um agarrar ma
 ## Opções
 
 - Opção 580BT (a mais potente) por 899 €: 40 N, 26 m³/min, 75,6 cc, 11,8 kg
-
-> Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.

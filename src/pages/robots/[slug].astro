@@ -5,6 +5,7 @@ import { u } from '../../lib/url';
 import Galeria from '../../components/Galeria.astro';
 import EmCampanha from '../../components/EmCampanha.astro';
 import Preco from '../../components/Preco.astro';
+import NotaCampanha from '../../components/NotaCampanha.astro';
 import { produtosEmCampanha } from '../../lib/campanhas';
 import NomeMarca from '../../components/NomeMarca.astro';
 import { dimensoes } from '../../lib/dimensoes';
@@ -39,7 +40,7 @@ const emCampanha = (await produtosEmCampanha()).has('robots/' + robot.id);
     </table>
     <Preco dados={d} emCampanha={emCampanha} ficha nota="Valor sujeito a confirmação no orçamento." />
     <Galeria imagens={d.galeria} nome={d.nome} semTitulo />
-    <div class="prosa"><Content /></div>
+    <div class="prosa"><Content /><NotaCampanha chave={'robots/' + robot.id} precoCampanha={d.precoCampanha} /></div>
     <p><a class="botao" href={u(`/orcamento/?modelo=${encodeURIComponent(d.nome)}`)}>Pedir Orçamento para este modelo</a></p>
   </div>
 </Base>

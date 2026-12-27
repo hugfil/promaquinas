@@ -50,6 +50,3 @@ A Roçadora 333R Mark II da Husqvarna é uma máquina robusta e versátil, conce
 - **Inclui**: Arnês duplo e cabeça de corte  T35 
 
 Com a Roçadora 333R Mark II, a Husqvarna oferece uma **solução profissional de grande desempenho**, preparada para suportar condições extremas e proporcionar um funcionamento estável, cómodo e duradouro. É a escolha perfeita para quem não se contenta com menos do que eficiência e resistência em cada tarefa.
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

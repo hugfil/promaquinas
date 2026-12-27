@@ -34,6 +34,3 @@ A 550 XP® Mark II está equipada com **um motor de 50cc com tecnologia X-Torq®
 A Husqvarna 550 XP® Mark II **foi desenhada com o utilizador profissional em mente** e por isso, possui punhos ergonómicos com aderência cómoda e segura, duas linhas indicadores de corte (vertical e horizontal) moldadas em plástico para um direcionamento claro.
 
 > Disponível a versão 550 XP® G Mark II com pegas aquecidas [sob pedido].
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

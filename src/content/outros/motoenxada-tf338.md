@@ -42,6 +42,3 @@ Com o seu **guiador ajustável** a diferentes alturas, pode trabalhar de forma m
 - **Proteção**: o **para-choques dianteiro** e a proteção das plantas reduzem qualquer tipo de dano que se possa produzir tanto na máquina como na vegetação.
 - **Guiador**: o guiador apresenta um **‘design’ ergonómico com pegas suaves e comandos de controlo de fácil acesso**. Além disso, **pode ser ajustado em altura** às necessidades do utilizador e é **dobrável** para assim facilitar o transporte e o armazenamento.
 - **Rodas** pneumáticas: **simplificam o transporte da máquina** no terreno de trabalho.
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

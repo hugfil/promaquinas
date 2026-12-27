@@ -86,6 +86,3 @@ Uma gama de recursos ergonómicos contribui ainda mais para a invejável facilid
 ### Dimensões globais
 
 - **Peso (sem equipamento de corte)**: 5.6 kg
-
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

@@ -51,5 +51,3 @@ Não tem Wi-Fi em todo o seu jardim? Não há problema. Compre o **módulo de co
 - **Resistência à água**: IPX5 (lavável com mangueira)
 - **Conectividade**: Bluetooth® e Wi-Fi
 - **Sistema de carregamento**: Automático
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*

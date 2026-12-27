@@ -31,5 +31,3 @@ Um ponto de fixação para apertar uma corda, tornando mais fácil içar a serra
 ## Opções
 
 - Opção a bateria T535i XP por 519 € (PVP antes 586,07 €): 1,45 kW, 2,4 kg, corrente .325" mini, lâmina de 30 cm, modo SavE™, à prova de água (IPX4), desempenho equivalente a 35 cc. Não inclui bateria e carregador.
-
-*Preço de campanha válido de 01/09/2026 a 31/12/2026. Preços com IVA. Promoção válida exceto em caso de erros tipográficos ou de rutura de stock.*
