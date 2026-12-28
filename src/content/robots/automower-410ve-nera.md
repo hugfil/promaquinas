@@ -7,6 +7,8 @@ galeria: ["/imagens/automower-410ve-nera-000.jpg", "/imagens/automower-410ve-ner
 areaMaxima: 1500
 decliveMaximo: 30
 ligacao: ["Bluetooth", "Wi-Fi", "Rede móvel"]
+delimitacao: "sem-fio"
+vantagem: "Evita obstáculos, corta junto às margens e trabalha de noite."
 preco: 3191.97
 destaque: false
 ordem: 9

@@ -15,6 +15,10 @@ const robots = defineCollection({
     areaMaxima: z.number(),      // m²
     decliveMaximo: z.number(),   // %
     ligacao: z.array(z.string()).default([]),
+    // Usados no ajudante "Que robot escolher?" (/escolher-robot/):
+    delimitacao: z.enum(['fio', 'escolha', 'sem-fio']).default('sem-fio'), // só com fio no perímetro, com ou sem fio, ou só sem fio
+    areaSemFio: z.number().optional(), // m², só se a instalação sem fio cobrir mais do que areaMaxima (ex.: 320 NERA)
+    vantagem: z.string().optional(), // frase curta sobre o que distingue o modelo
     preco: z.union([z.number(), z.string()]).optional(), // opcional, ex.: 1234.97. Sem este campo, o preço não aparece.
     precoDesde: z.boolean().default(false), // true = mostra "desde 1.234,97€"
     precoCampanha: z.union([z.number(), z.string()]).optional(), // preço em campanha (vermelho, com "antes" riscado); só aparece enquanto o produto estiver numa campanha ativa

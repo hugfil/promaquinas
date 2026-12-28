@@ -13,6 +13,7 @@ export const paginasNoindex = ['/obrigado/', '/404.html'];
 export const paginasTipo = [
   '/',
   '/robots/',
+  '/escolher-robot/',
   paginas.find((p) => /^\/robots\/.+/.test(p))!,
   '/produtos/',
   paginas.find((p) => /^\/produtos\/.+/.test(p))!,

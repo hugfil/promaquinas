@@ -7,6 +7,8 @@ galeria: ["/imagens/automower-312v-000.jpg", "/imagens/automower-312v-001.jpg", 
 areaMaxima: 1200
 decliveMaximo: 40
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "sem-fio"
+vantagem: "Tem câmara com IA que evita obstáculos."
 preco: 2058.97
 destaque: true
 ordem: 6

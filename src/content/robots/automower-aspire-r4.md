@@ -6,6 +6,8 @@ resumo: "Para pequenos jardins com declives até 25 %."
 areaMaxima: 400
 decliveMaximo: 25
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "fio"
+vantagem: "Ajusta-se e programa-se pelo telemóvel."
 preco: 874.47
 precoCampanha: 649
 imagem: "/imagens/automower-aspire-r4-000.jpg"

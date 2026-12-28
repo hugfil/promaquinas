@@ -7,6 +7,8 @@ galeria: ["/imagens/automower-310e-nera-000.jpg", "/imagens/automower-310e-nera-
 areaMaxima: 1000
 decliveMaximo: 35
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "escolha"
+vantagem: "Corta junto às margens (EdgeCut) e orienta-se por GPS."
 preco: 2625.47
 precoCampanha: 1799.00
 destaque: true

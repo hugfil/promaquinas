@@ -6,6 +6,8 @@ resumo: "Corta-relva sem fios com navegação por satélite e IA para jardins at
 areaMaxima: 600
 decliveMaximo: 40
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "sem-fio"
+vantagem: "Tem câmara que deteta e evita obstáculos."
 preco: 1234.97
 precoCampanha: 1099.01
 imagem: "/imagens/automower-aspire-r6v-000.jpg"
