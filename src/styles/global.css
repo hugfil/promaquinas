@@ -86,6 +86,51 @@ header.topo nav a.nav-cta { padding: .25rem .95rem; font-size: .9375rem; color: 
 header.topo nav a.nav-cta:hover { color: var(--verde); background: var(--banner-fundo); border-color: var(--banner-fundo); transform: scale(1.04); }
 header.topo nav a.nav-cta[aria-current] { color: var(--verde); background: #fff; border-color: #fff; }
 
+/* Menu em ecrãs pequenos: logótipo, "Orçamento" e botão numa só linha; as ligações abrem num cartão por baixo.
+   Só com JavaScript (html.js); sem ele, o menu fica sempre visível, como em ecrãs grandes. */
+.topo-cta, .menu-botao, .nav-so-menu { display: none; }
+@keyframes menu-robot { from { left: -2.5rem; } }
+@keyframes menu-relva { from { clip-path: inset(0 0 0 0); } }
+@media (max-width: 899px) {
+  .js header.topo { position: relative; z-index: 30; }
+  .js header.topo .wrap { flex-wrap: nowrap; gap: .5rem; }
+  .js header.topo .marca { margin-right: auto; }
+  .js .topo-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; color: #fff; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .85); border-radius: 999px; }
+  .js .topo-cta[aria-current] { color: var(--verde); background: #fff; border-color: #fff; }
+  .js .menu-botao { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2.75rem; height: 2.75rem; margin-right: -.5rem; padding: 0; color: #fff; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+  .menu-botao path { transform-origin: 12px 12px; transition: transform .2s ease-out, opacity .2s; }
+  .menu-aberto .menu-l1 { transform: translateY(5px) rotate(45deg); }
+  .menu-aberto .menu-l2 { opacity: 0; }
+  .menu-aberto .menu-l3 { transform: translateY(-5px) rotate(-45deg); }
+  /* Cartão claro que "cresce" a partir do botão */
+  .js header.topo nav { position: absolute; top: calc(100% + .5rem); right: 1rem; display: block; width: min(18.5rem, calc(100vw - 2rem)); padding: .5rem .5rem 0; overflow: hidden; color: #222; background: #fff; border: 1px solid rgba(22, 58, 45, .1); border-radius: 18px; box-shadow: 0 18px 40px -12px rgba(22, 58, 45, .35), 0 2px 8px rgba(22, 58, 45, .1); visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.94); transform-origin: calc(100% - 1.4rem) 0; transition: opacity .16s, transform .22s cubic-bezier(.2, .9, .3, 1.2), visibility .22s; }
+  .js header.topo.menu-aberto nav { visibility: visible; opacity: 1; transform: none; }
+  .js header.topo nav a:not(.nav-cta) { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: .75rem; align-items: center; min-height: 3.5rem; padding: .4rem .6rem; font-size: 1rem; line-height: 1.25; border-radius: 12px; transition: background .15s; }
+  .js header.topo nav a:not(.nav-cta)::after { content: none; }
+  .js header.topo nav .nav-icone { display: block; grid-row: 1 / span 2; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: .45rem; color: var(--verde); background: #e9f3ed; border-radius: 10px; }
+  .js header.topo nav a:not(.nav-cta) > span { grid-column: 2; }
+  .js header.topo nav a:not(.nav-cta) > span:last-child:not(.nav-nota) { grid-row: 1 / span 2; }
+  .js header.topo nav .nav-nota { display: block; justify-self: start; font-family: var(--f-corpo, inherit); font-weight: 500; font-size: .8125rem; color: var(--cinza); }
+  .js header.topo nav .nav-etiqueta { margin-top: .15rem; padding: .05rem .5rem; font-weight: 700; font-size: .75rem; color: var(--verde); background: var(--banner-fundo); border-radius: 999px; }
+  .js header.topo nav .so-leitores { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+  .js header.topo nav a:not(.nav-cta):active { background: #f1f6f3; }
+  /* Página atual: riscas de relvado acabado de cortar */
+  .js header.topo nav a[aria-current]:not(.nav-cta) { background: repeating-linear-gradient(105deg, #e3f1e8 0 18px, #eef7f1 18px 36px); }
+  .js header.topo nav a[aria-current] .nav-icone { color: #fff; background: var(--verde); }
+  .js header.topo nav a.nav-cta { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; margin: .4rem .35rem 0; color: #fff; background: var(--verde); border-color: var(--verde); }
+  .js header.topo nav :focus-visible { outline-color: var(--verde); outline-offset: -2px; }
+  /* O robot atravessa o cartão e deixa a relva curta atrás de si */
+  .js header.topo nav .menu-relva { position: relative; display: block; height: 30px; margin: .35rem -.5rem 0; border-bottom: 5px solid #2f9e63; }
+  .menu-relva-alta { position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 14Q2 6 0 2M4 14Q4 5 7 1M8 14Q8 7 6 4M12 14Q12 5 14 0M16 14Q15 7 13 3M19 14Q20 6 23 3M22 14Q21 8 20 5' fill='none' stroke='%232f9e63' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100%; clip-path: inset(0 0 0 calc(100% - 1.5rem)); }
+  .menu-robot { position: absolute; bottom: 0; left: calc(100% - 4rem); }
+  .menu-aberto .menu-relva-alta { animation: menu-relva 2.6s .25s cubic-bezier(.45, .05, .4, 1) both; }
+  .menu-aberto .menu-robot { animation: menu-robot 2.6s .25s cubic-bezier(.45, .05, .4, 1) both; }
+}
+@media (max-width: 480px) { .js header.topo .logo { --logo-h: 38px; gap: .5rem; } .js .topo-cta { padding: 0 .8rem; } }
+@media (max-width: 359px) { .js .topo-cta { display: none; } } /* sem espaço: fica só dentro do menu */
+@media (min-width: 360px) and (max-width: 899px) { .js header.topo nav a.nav-cta { display: none; } } /* já está ao lado do botão do menu */
+@media (prefers-reduced-motion: reduce) { .menu-botao path, .js header.topo nav { transition: none; } .menu-aberto .menu-relva-alta, .menu-aberto .menu-robot { animation: none; } }
+
 /* Hero */
 .hero { background: var(--verde); color: #fff; padding: 4.5rem 0 5rem; }
 .hero.hero-grande { min-height: 34rem; display: flex; align-items: center; }
