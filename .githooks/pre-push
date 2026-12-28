@@ -1,0 +1,8 @@
+#!/bin/sh
+# Corre as verificações antes de cada push. Para saltar numa urgência: git push --no-verify
+echo "[verificar] A testar o site antes de enviar..."
+npm run verificar || {
+  echo ""
+  echo "[verificar] Push cancelado: corrija os erros acima e tente de novo."
+  exit 1
+}

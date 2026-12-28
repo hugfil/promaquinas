@@ -24,13 +24,30 @@ Antes de publicar, corre sempre `npm run build` (tem de terminar sem erros).
 ## Rotina de trabalho (alterações ao site)
 1. `git checkout main; git pull; git fetch --prune`
 2. `git checkout -b nome-da-branch` (uma alteração de cada vez)
-3. Fazer as alterações e testar com `npm run dev`; depois `npm run build`
+3. Fazer as alterações e testar com `npm run dev`; depois `npm run verificar`
 4. `git status --short`, e adicionar só os ficheiros alterados, por nome (nunca `git add .`): `git add caminho\do\ficheiro`
 5. `git commit -m "mensagem"` e `git push -u origin nome-da-branch`
 6. No GitHub: abrir o PR, fazer o merge e esperar que o deploy nas Actions fique com ✓
 7. Limpar: `git checkout main; git pull; git fetch --prune; git branch -d nome-da-branch` (só usar `-D` se tiveres a certeza de que não precisas da branch)
 
 No GitHub, em Settings > General > Pull Requests, pode ativar-se "Automatically delete head branches" (apaga as branches remotas depois do merge). `git config --global fetch.prune true` faz o prune automático no computador.
+
+## Testes
+Correm todos no computador, para não gastar minutos do GitHub Actions.
+
+| Comando | O que faz |
+|---|---|
+| `npm run verificar` | Compila o site e corre todos os testes (cerca de 1 minuto) |
+| `npm run verificar:tudo` | O mesmo, mais o Lighthouse nas páginas início, robots e campanhas |
+| `npm run testes` | Só os testes, sobre o último `npm run build` |
+| `npm run precos` | Compara os preços com a loja online da Husqvarna e guarda um relatório (não altera nada) |
+
+- **Preparar num computador novo:** `npm install`, `npx playwright install chromium` e `git config core.hooksPath .githooks`. Com o último comando, o `npm run verificar` corre sozinho antes de cada `git push` e trava o envio se algo falhar. Numa urgência: `git push --no-verify`.
+- **O que verificam** (pasta `tests/`): ligações e ficheiros internos, SEO, acessibilidade, campanhas (durante e depois, com a data simulada), menu, filtros, galeria e formulário de orçamento. Os testes nunca enviam pedidos para o QList.
+- **Ver o relatório de uma falha:** `npx playwright show-report`.
+- **Produtos novos** entram nos testes sozinhos. Para a comparação de preços, acrescentar a ligação em `scripts/husqvarna-produtos.json`.
+- **Relatórios de preços:** ficam em `relatorios/precos/`, um por dia, em HTML e em CSV para o Excel, e mostram o que mudou na loja desde a verificação anterior. A pasta só existe no computador, não vai para o GitHub.
+- **Preços confirmados à mão** (por exemplo, manter o preço do folheto, ou produtos que não estão na loja): registar em `scripts/husqvarna-decisoes.json`, com o motivo, o preço e a data-limite.
 
 ## Dia a dia
 - Novo robot: copiar uma ficha existente em `src/content/robots/` e editar. Campos principais: `nome`, `gama` (ex.: "Jardins pequenos", "Jardins médios", "Jardins grandes", "Grandes superfícies"), `resumo`, `areaMaxima` (m²), `decliveMaximo` (%), `ligacao` (lista), `preco`, `precoCampanha`, `imagem`, `galeria`, `destaque` e `ordem`. A marca é Husqvarna por defeito.

@@ -1,0 +1,2 @@
+# O Git para Windows precisa destes fins de linha para correr o hook
+.githooks/* text eol=lf
