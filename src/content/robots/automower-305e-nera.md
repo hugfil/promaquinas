@@ -18,7 +18,7 @@ O Husqvarna® Automower® 305E NERA é um corta-relva robotizado para jardins at
 
 ## Plug-in EPOS GRÁTIS na compra do robot
 
-O módulo Plug-in EPOS será está incluído.
+O módulo Plug-in EPOS está incluído.
 
 O Plug-in EPOS permite a instalação utilizando limites virtuais, eliminando a necessidade de fios para delimitar o perímetro físico.
 
@@ -50,4 +50,4 @@ Não tem Wi-Fi em todo o seu jardim? Não há problema. Compre o **módulo de co
 - **Bateria**: Li-Ion 2 Ah
 - **Resistência à água**: IPX5 (lavável com mangueira)
 - **Conectividade**: Bluetooth® e Wi-Fi
-- **Sistema de carregamento**: Automático
+- **Sistema de carregamento**: Automático
