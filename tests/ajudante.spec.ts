@@ -65,7 +65,7 @@ test.describe('ajudante: página', () => {
 
   test('só sugere depois das 3 primeiras respostas e leva tudo para o orçamento', async ({ page }) => {
     await page.goto('/robots/');
-    await page.getByRole('link', { name: /Não sabe que robot escolher/ }).click();
+    await page.getByRole('link', { name: /Não sabe qual robot escolher/ }).click();
     await expect(page).toHaveURL(/\/escolher-robot\/$/);
     await expect(cartoes(page)).toHaveCount(0);
     await page.locator('#aj-area').fill('600');

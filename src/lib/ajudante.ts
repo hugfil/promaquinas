@@ -1,4 +1,4 @@
-// Regras do ajudante "Que robot escolher?" (src/pages/escolher-robot.astro).
+// Regras do ajudante "Qual robot escolher?" (src/pages/escolher-robot.astro).
 // Os dados dos robots vêm das fichas (src/content/robots); aqui só está a forma de escolher.
 
 export const FOLGA = 1.2; // 20% de folga na área: para 600 m², só sugere robots a partir de 720 m²
