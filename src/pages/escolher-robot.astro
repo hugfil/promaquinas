@@ -12,10 +12,10 @@ const emCampanha = await produtosEmCampanha();
 const robots = (await getCollection('robots')).sort((a, b) => a.data.ordem - b.data.ordem);
 const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou sem fio no perímetro.', 'sem-fio': 'Sem fio no perímetro.' };
 ---
-<Base titulo="Que robot corta-relva escolher?" descricao="Responda a 4 perguntas sobre o seu jardim (área, inclinação, Wi-Fi e valor) e veja que robots corta-relva Husqvarna Automower® são indicados para si.">
+<Base titulo="Qual robot corta-relva escolher?" descricao="Responda a 4 perguntas sobre o seu jardim (área, inclinação, Wi-Fi e valor) e veja quais os robots corta-relva Husqvarna Automower® indicados para si.">
   <section class="hero claro aj-topo">
     <div class="wrap">
-      <h1>Que robot escolher?</h1>
+      <h1>Qual robot escolher?</h1>
       <p>Quatro perguntas sobre o seu jardim e mostramos os modelos indicados.</p>
     </div>
   </section>
@@ -45,14 +45,12 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
           <p class="aj-ajuda">Veja no telemóvel se o Wi-Fi de casa ainda funciona no ponto mais afastado.</p>
         </fieldset>
         <div class="aj-grupo">
-          <label class="aj-rotulo" for="aj-valor"><span class="num">4</span>Até quanto pensa gastar no robot?</label>
+          <label class="aj-rotulo" for="aj-valor"><span class="num">4</span><span>Até quanto pensa gastar no robot? <span class="aj-opcional">(opcional)</span></span></label>
           <div class="aj-area">
-            <input type="range" id="aj-valor-barra" min="500" max="6000" step="100" value="500" aria-label="Valor máximo para o robot, em euros" />
-            <span class="aj-numero"><input type="number" id="aj-valor" min="1" max="99999" step="1" inputmode="numeric" placeholder="–" /><span aria-hidden="true">€</span></span>
+            <input type="range" id="aj-valor-barra" min="400" max="6000" step="100" value="400" aria-label="Valor máximo para o robot, em euros" />
+            <span class="aj-numero"><input type="number" id="aj-valor" min="1" max="99999" step="1" inputmode="numeric" placeholder="0" aria-describedby="aj-valor-ajuda" /><span aria-hidden="true">€</span></span>
           </div>
-          <div class="aj-opcoes aj-sem-valor">
-            <label class="aj-opcao"><input type="checkbox" id="aj-sem-valor" checked /><span>Ainda não sei</span></label>
-          </div>
+          <p class="aj-ajuda" id="aj-valor-ajuda">Se não indicar, mostramos modelos de qualquer valor.</p>
         </div>
       </form>
 
@@ -98,7 +96,6 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
     const campo = el<HTMLInputElement>('aj-area');
     const barraValor = el<HTMLInputElement>('aj-valor-barra');
     const campoValor = el<HTMLInputElement>('aj-valor');
-    const semValor = el<HTMLInputElement>('aj-sem-valor');
     const lista = el('aj-lista');
     const cartoes = Array.from(lista.querySelectorAll<HTMLElement>('.aj-cartao'));
     const robots: Robot[] = cartoes.map(({ dataset: d }) => ({
@@ -119,12 +116,11 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
       barra.setAttribute('aria-valuetext', area ? milhares(area) + ' m²' : 'por indicar');
     };
 
-    // Sem valor escrito, fica escolhido "Ainda não sei"
+    // O início da barra (400) significa "sem valor"; o primeiro valor é 500 €
     const acertarValor = () => {
       const valor = Number(campoValor.value);
-      semValor.checked = !(valor > 0);
-      barraValor.value = String(valor || 500);
-      barraValor.setAttribute('aria-valuetext', valor > 0 ? milhares(valor) + ' €' : 'ainda não sei');
+      barraValor.value = valor > 0 ? String(Math.max(valor, 500)) : barraValor.min;
+      barraValor.setAttribute('aria-valuetext', valor > 0 ? milhares(valor) + ' €' : 'sem valor indicado');
     };
 
     const NOTAS: Record<Nota, string> = {
@@ -234,9 +230,8 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
       atualizar();
     });
     campo.addEventListener('input', () => { acertarBarra(Number(campo.value)); atualizar(); });
-    barraValor.addEventListener('input', () => { campoValor.value = barraValor.value; acertarValor(); atualizar(); });
+    barraValor.addEventListener('input', () => { campoValor.value = barraValor.value === barraValor.min ? '' : barraValor.value; acertarValor(); atualizar(); });
     campoValor.addEventListener('input', () => { acertarValor(); atualizar(); });
-    semValor.addEventListener('change', () => { campoValor.value = ''; acertarValor(); atualizar(); });
     form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).type === 'radio') atualizar(); });
     form.addEventListener('submit', (e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); });
     atualizar();
@@ -253,15 +248,17 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
 .aj-grupo { min-width: 0; margin: 0; padding: 0; border: 0; }
 .aj-rotulo { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; padding: 0; color: var(--tinta); font-family: var(--f-sub); font-weight: 700; font-size: 1rem; line-height: 1.3; }
 .aj-rotulo .num { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; color: #fff; font-size: .8125rem; background: var(--verde); border-radius: 50%; }
+.aj-opcional { color: var(--cinza); font-weight: 400; font-size: .8125rem; }
 .aj-ajuda { margin: .5rem 0 0; color: var(--cinza); font-size: .8125rem; line-height: 1.45; }
 .aj-area { display: flex; align-items: center; gap: 1rem; }
-.aj-area input[type="range"] { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--verde); cursor: pointer; }
+.aj-area input[type="range"] { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--verde); cursor: pointer; transition: opacity .2s; }
+/* enquanto não houver número, a barra fica apagada: a posição da bolinha ainda não conta como resposta */
+.aj-area:has(input[type="number"]:placeholder-shown) input[type="range"]:not(:focus-visible) { opacity: .4; }
 .aj-numero { display: flex; align-items: center; gap: .3rem; padding-right: .75rem; font-weight: 700; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 10px; }
 .aj-numero:focus-within { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(22, 58, 45, .12); }
 .aj-numero input { width: 4.4rem; min-height: 2.75rem; padding: 0 0 0 .5rem; color: var(--tinta); font: inherit; font-size: 1.0625rem; text-align: right; background: none; border: 0; outline: none; appearance: textfield; -moz-appearance: textfield; }
 .aj-numero input::-webkit-inner-spin-button, .aj-numero input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
 .aj-opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
-.aj-sem-valor { margin-top: .5rem; }
 .aj-opcao { position: relative; cursor: pointer; }
 .aj-opcao input { position: absolute; opacity: 0; pointer-events: none; }
 .aj-opcao span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; min-height: 2.75rem; align-content: center; padding: .3rem 1rem; color: var(--tinta); font-family: var(--f-sub); font-weight: 600; font-size: .9063rem; line-height: 1.3; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; transition: border-color .2s, background .2s, color .2s; }

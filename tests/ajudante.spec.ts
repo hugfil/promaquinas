@@ -65,7 +65,7 @@ test.describe('ajudante: página', () => {
 
   test('só sugere depois das 3 primeiras respostas e leva tudo para o orçamento', async ({ page }) => {
     await page.goto('/robots/');
-    await page.getByRole('link', { name: /Não sabe que robot escolher/ }).click();
+    await page.getByRole('link', { name: /Não sabe qual robot escolher/ }).click();
     await expect(page).toHaveURL(/\/escolher-robot\/$/);
     await expect(cartoes(page)).toHaveCount(0);
     await page.locator('#aj-area').fill('600');
@@ -94,23 +94,25 @@ test.describe('ajudante: página', () => {
     await expect(page.locator('#aj-barra')).toHaveAttribute('aria-valuetext', '1.000 m²');
   });
 
-  test('o valor é opcional: barra, número e "Ainda não sei" andam juntos', async ({ page }) => {
+  test('o valor é opcional: barra e número andam juntos, e no início da barra não há valor', async ({ page }) => {
     await page.goto('/escolher-robot/?area=600&declive=moderado&wifi=sim');
-    const semValor = page.locator('#aj-sem-valor');
-    await expect(semValor).toBeChecked();
+    await expect(page.locator('#aj-valor')).toHaveValue('');
+    await expect(page.locator('#aj-valor-barra')).toHaveCSS('opacity', '0.4'); // apagada enquanto não há valor
+    await expect(page.locator('#aj-barra')).toHaveCSS('opacity', '1');
     const livre = await cartoes(page).count();
     expect(livre).toBeGreaterThan(0);
     await page.locator('#aj-valor-barra').focus();
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('#aj-valor')).toHaveValue('600');
-    await expect(semValor).not.toBeChecked();
-    await expect(page.locator('#aj-aviso')).toContainText('Nenhum modelo até 600 €');
+    await expect(page.locator('#aj-valor')).toHaveValue('500');
+    await expect(page.locator('#aj-aviso')).toContainText('Nenhum modelo até 500 €');
     await page.locator('#aj-valor').fill('2500');
     await expect(page.locator('#aj-valor-barra')).toHaveValue('2500');
+    await expect(page.locator('#aj-valor-barra')).toHaveCSS('opacity', '1');
     await expect(page).toHaveURL(/valor=2500/);
-    await page.locator('label.aj-opcao', { hasText: 'Ainda não sei' }).click();
+    await page.locator('#aj-valor-barra').focus();
+    await page.keyboard.press('Home');
     await expect(page.locator('#aj-valor')).toHaveValue('');
-    await expect(semValor).toBeChecked();
+    await expect(page).not.toHaveURL(/valor=/);
     await expect(cartoes(page)).toHaveCount(livre);
   });
 

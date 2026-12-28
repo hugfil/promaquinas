@@ -15,7 +15,7 @@ const robots = defineCollection({
     areaMaxima: z.number(),      // m²
     decliveMaximo: z.number(),   // %
     ligacao: z.array(z.string()).default([]),
-    // Usados no ajudante "Que robot escolher?" (/escolher-robot/):
+    // Usados no ajudante "Qual robot escolher?" (/escolher-robot/):
     delimitacao: z.enum(['fio', 'escolha', 'sem-fio']).default('sem-fio'), // só com fio no perímetro, com ou sem fio, ou só sem fio
     areaSemFio: z.number().optional(), // m², só se a instalação sem fio cobrir mais do que areaMaxima (ex.: 320 NERA)
     vantagem: z.string().optional(), // frase curta sobre o que distingue o modelo
