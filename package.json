@@ -2,10 +2,31 @@
   "name": "site-husqvarna",
   "type": "module",
   "version": "0.1.0",
-  "engines": { "node": ">=22.12.0" },
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
-  "dependencies": { "astro": "^7.3.5",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "testes": "node scripts/preparar-testes.mjs && playwright test",
+    "lighthouse": "lhci autorun",
+    "verificar": "npm run build && npm run testes",
+    "verificar:tudo": "npm run verificar && npm run lighthouse",
+    "precos": "node scripts/comparar-husqvarna.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.3.5",
     "@fontsource-variable/inter": "^5.0.0",
     "@fontsource-variable/manrope": "^5.0.0",
-    "@fontsource-variable/montserrat": "^5.0.0" }
+    "@fontsource-variable/montserrat": "^5.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }

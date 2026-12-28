@@ -1,0 +1,17 @@
+{
+  "robots/automower-aspire-r4": {
+    "motivo": "mantém-se o preço do folheto da campanha de outono",
+    "precoCampanha": 649,
+    "ate": "2026-12-31"
+  },
+  "produtos/motosserra-130": {
+    "motivo": "não está na loja; preço conferido com o folheto da campanha de outono",
+    "precoCampanha": 259,
+    "ate": "2026-12-31"
+  },
+  "produtos/motosserra-kit-225i": {
+    "motivo": "não está na loja; preço conferido com o folheto da campanha de outono",
+    "precoCampanha": 399,
+    "ate": "2026-12-31"
+  }
+}
