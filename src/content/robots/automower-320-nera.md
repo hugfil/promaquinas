@@ -7,6 +7,9 @@ galeria: ["/imagens/automower-320-nera-000.jpg"]
 areaMaxima: 2200
 decliveMaximo: 45
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "escolha"
+areaSemFio: 3300
+vantagem: "Preparado para terrenos irregulares."
 preco: 3449.47
 precoCampanha: 2399.00
 destaque: true

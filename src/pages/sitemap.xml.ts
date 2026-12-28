@@ -4,7 +4,7 @@ import { u } from '../lib/url';
 
 // Mapa do site para os motores de busca (gerado em cada build, por isso acompanha os produtos novos).
 // A página /obrigado/ fica de fora de propósito.
-const fixas = ['/', '/robots/', '/produtos/', '/campanhas/', '/orcamento/', '/privacidade/', '/cookies/', '/termos/', '/aviso-legal/'];
+const fixas = ['/', '/robots/', '/escolher-robot/', '/produtos/', '/campanhas/', '/orcamento/', '/privacidade/', '/cookies/', '/termos/', '/aviso-legal/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const robots = await getCollection('robots');

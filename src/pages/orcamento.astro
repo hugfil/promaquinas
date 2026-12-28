@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { u } from '../lib/url';
 import { contactos } from '../lib/empresa';
 import NomeMarca from '../components/NomeMarca.astro';
+import { DECLIVES } from '../lib/ajudante';
 
 const robots = (await getCollection('robots')).sort((a, b) => a.data.ordem - b.data.ordem);
 // Envio do formulário: QList (https://qlist.io), FRISEMA d.o.o., Eslovénia; dados guardados na UE.
@@ -15,8 +16,9 @@ const FORM_ID = '54fdb105-3224-4102-882c-cd528733ba39';
 // por isso continua certa se passares para um domínio próprio.
 const OBRIGADO = new URL(u('/obrigado/'), Astro.url).href;
 
-const declives = ['Praticamente plano (até 10%)', 'Moderado (10% a 25%)', 'Acentuado (25% a 40%)', 'Muito acentuado (mais de 40%)', 'Não sei'];
-const redes = ['Não sei', 'Wi-Fi chega ao jardim', 'Só cobertura móvel', 'Sem rede'];
+// As mesmas opções do ajudante "Que robot escolher?", que preenche estes campos (ver src/lib/ajudante.ts)
+const declives = DECLIVES.map((d) => d.valor);
+const redes = ['Não sei', 'Wi-Fi chega ao jardim', 'Wi-Fi não chega a todo o jardim', 'Só cobertura móvel', 'Sem rede'];
 const zonas = ['1', '2', '3 ou mais', 'Não sei'];
 const milhares = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 ---
@@ -70,6 +72,7 @@ const milhares = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
       <fieldset>
         <legend><span class="num">2</span>Modelo de interesse</legend>
+        <p class="orc-dica">Não sabe qual escolher? <a href={u('/escolher-robot/')}>Responda a 4 perguntas</a> e veja os indicados para o seu jardim.</p>
         <div class="orc-modelos">
           <label class="orc-modelo">
             <input type="radio" name="modelo" value="Ainda não sei" checked />
@@ -140,13 +143,18 @@ const milhares = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   </div>
 
   <script>
-    // Pré-seleciona o modelo quando se chega da ficha de um robot (?modelo=...)
+    // Pré-preenche o que vier no endereço: o modelo (da ficha de um robot) e a área, o declive e a rede (do ajudante)
     const form = document.querySelector<HTMLFormElement>('.orc-cartao');
-    const modelo = new URLSearchParams(location.search).get('modelo');
+    const recebido = new URLSearchParams(location.search);
     const botao = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (form && modelo) {
-      const opcao = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="modelo"]')).find((i) => i.value === modelo);
-      if (opcao) opcao.checked = true;
+    if (form) {
+      ['modelo', 'declive', 'rede'].forEach((nome) => {
+        const opcao = Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${nome}"]`)).find((i) => i.value === recebido.get(nome));
+        if (opcao) opcao.checked = true;
+      });
+      const area = Math.floor(Number(recebido.get('area')));
+      const campoArea = form.querySelector<HTMLInputElement>('input[name="area_m2"]');
+      if (campoArea && area > 0) campoArea.value = String(area);
     }
 
     // Mensagens de erro em português, por baixo de cada campo (o browser mostrava-as no idioma dele).
@@ -253,6 +261,8 @@ const milhares = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 .orc-campo input:focus, .orc-campo textarea:focus, .orc-campo select:focus { outline: none; background: #fff; border-color: var(--verde); box-shadow: 0 0 0 4px rgba(22, 58, 45, .12); }
 .orc-campo input:user-invalid, .orc-campo textarea:user-invalid { border-color: #b00506; background: #fff7f7; }
 .orc-curto { max-width: 18rem; }
+.orc-dica { margin: 0; color: var(--cinza); font-size: .9375rem; }
+.orc-dica a { color: var(--verde); font-weight: 600; }
 .orc-ajuda { color: var(--cinza); font-weight: 400; font-size: .8125rem; line-height: 1.4; }
 
 /* modelos: cartões com imagem */

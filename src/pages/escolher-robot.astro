@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u } from '../lib/url';
+import { produtosEmCampanha } from '../lib/campanhas';
+import { resolverPreco } from '../lib/preco';
+import { DECLIVES, REDES } from '../lib/ajudante';
+import Preco from '../components/Preco.astro';
+import NomeMarca from '../components/NomeMarca.astro';
+
+const emCampanha = await produtosEmCampanha();
+const robots = (await getCollection('robots')).sort((a, b) => a.data.ordem - b.data.ordem);
+const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou sem fio no perímetro.', 'sem-fio': 'Sem fio no perímetro.' };
+---
+<Base titulo="Que robot corta-relva escolher?" descricao="Responda a 4 perguntas sobre o seu jardim (área, inclinação, Wi-Fi e valor) e veja que robots corta-relva Husqvarna Automower® são indicados para si.">
+  <section class="hero claro aj-topo">
+    <div class="wrap">
+      <h1>Que robot escolher?</h1>
+      <p>Quatro perguntas sobre o seu jardim e mostramos os modelos indicados.</p>
+    </div>
+  </section>
+
+  <div class="wrap aj-pagina" data-sem-anim>
+    <div class="aj">
+      <form class="aj-perguntas" id="aj-form" aria-label="Perguntas sobre o jardim">
+        <div class="aj-grupo">
+          <label class="aj-rotulo" for="aj-area"><span class="num">1</span>Área do relvado</label>
+          <div class="aj-area">
+            <input type="range" id="aj-barra" min="0" max="100" value="0" aria-label="Área do relvado, em metros quadrados" />
+            <span class="aj-numero"><input type="number" id="aj-area" min="1" max="99999" step="1" inputmode="numeric" placeholder="0" aria-describedby="aj-area-ajuda" /><span aria-hidden="true">m²</span></span>
+          </div>
+          <p class="aj-ajuda" id="aj-area-ajuda">Um valor aproximado chega: comprimento × largura, sem contar com a casa.</p>
+        </div>
+        <fieldset class="aj-grupo">
+          <legend class="aj-rotulo"><span class="num">2</span>Inclinação mais acentuada</legend>
+          <div class="aj-opcoes">
+            {DECLIVES.map((d) => <label class="aj-opcao"><input type="radio" name="declive" value={d.id} /><span>{d.curto}{d.ajuda && <small>{d.ajuda}</small>}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="aj-grupo">
+          <legend class="aj-rotulo"><span class="num">3</span>O Wi-Fi chega a todo o relvado?</legend>
+          <div class="aj-opcoes">
+            {REDES.map((r) => <label class="aj-opcao"><input type="radio" name="wifi" value={r.id} /><span>{r.curto}</span></label>)}
+          </div>
+          <p class="aj-ajuda">Veja no telemóvel se o Wi-Fi de casa ainda funciona no ponto mais afastado.</p>
+        </fieldset>
+        <div class="aj-grupo">
+          <label class="aj-rotulo" for="aj-valor"><span class="num">4</span>Até quanto pensa gastar no robot?</label>
+          <div class="aj-area">
+            <input type="range" id="aj-valor-barra" min="500" max="6000" step="100" value="500" aria-label="Valor máximo para o robot, em euros" />
+            <span class="aj-numero"><input type="number" id="aj-valor" min="1" max="99999" step="1" inputmode="numeric" placeholder="–" /><span aria-hidden="true">€</span></span>
+          </div>
+          <div class="aj-opcoes aj-sem-valor">
+            <label class="aj-opcao"><input type="checkbox" id="aj-sem-valor" checked /><span>Ainda não sei</span></label>
+          </div>
+        </div>
+      </form>
+
+      <section class="aj-resultado" aria-labelledby="aj-titulo">
+        <h2 id="aj-titulo" aria-live="polite">Os modelos para o seu jardim</h2>
+        <p class="aj-aviso" id="aj-aviso" hidden></p>
+        <p class="aj-espera" id="aj-espera">Responda às perguntas 1, 2 e 3 e as sugestões aparecem aqui.</p>
+        <noscript><p>Este ajudante precisa de JavaScript. Pode <a href={u('/robots/')}>ver todos os robots</a> ou <a href={u('/orcamento/')}>pedir orçamento</a>.</p></noscript>
+        <ul class="aj-lista" id="aj-lista">
+          {robots.map(({ id, data: d }) => {
+            const campanha = emCampanha.has('robots/' + id);
+            return (
+              <li class="aj-cartao" hidden data-id={id} data-nome={d.nome} data-area={d.areaMaxima} data-area-sem-fio={d.areaSemFio ?? d.areaMaxima} data-declive={d.decliveMaximo}
+                data-delimitacao={d.delimitacao} data-rede-movel={d.ligacao.includes('Rede móvel') ? '1' : '0'} data-preco={resolverPreco(d, campanha).atual ?? ''}>
+                {d.imagem && <img src={u(d.imagem)} alt="" loading="lazy" decoding="async" />}
+                <div>
+                  <p class="aj-etiqueta" hidden>O mais económico</p>
+                  <h3><NomeMarca texto={d.nome} /></h3>
+                  <p class="aj-texto"><span class="aj-capacidade"></span> {instalacao[d.delimitacao]} {d.vantagem}</p>
+                  <p class="aj-nota" hidden></p>
+                  <Preco dados={d} emCampanha={campanha} />
+                  <p class="aj-botoes">
+                    <a class="botao" data-orcamento href={u(`/orcamento/?modelo=${encodeURIComponent(d.nome)}`)}>Pedir orçamento<span class="sr-only"> para {d.nome}</span></a>
+                    <a href={u(`/robots/${id}/`)}>Ver ficha<span class="sr-only"> de {d.nome}</span></a>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p id="aj-visita" hidden><a class="botao" data-orcamento href={u('/orcamento/')}>Pedir visita e orçamento</a></p>
+        <p class="aj-rodape" id="aj-rodape" hidden>Sugestão indicativa, com 20% de folga na área. O valor é só do robot, sem instalação. Confirmamos tudo na visita ao local. <a href={u('/robots/')}>Ver todos os robots</a></p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { DECLIVES, REDES, escolher, type Nota, type Robot } from '../lib/ajudante';
+
+    const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const form = el<HTMLFormElement>('aj-form');
+    const barra = el<HTMLInputElement>('aj-barra');
+    const campo = el<HTMLInputElement>('aj-area');
+    const barraValor = el<HTMLInputElement>('aj-valor-barra');
+    const campoValor = el<HTMLInputElement>('aj-valor');
+    const semValor = el<HTMLInputElement>('aj-sem-valor');
+    const lista = el('aj-lista');
+    const cartoes = Array.from(lista.querySelectorAll<HTMLElement>('.aj-cartao'));
+    const robots: Robot[] = cartoes.map(({ dataset: d }) => ({
+      id: d.id!, area: Number(d.area), areaSemFio: Number(d.areaSemFio), declive: Number(d.declive),
+      delimitacao: d.delimitacao as Robot['delimitacao'], redeMovel: d.redeMovel === '1', preco: d.preco === '' ? null : Number(d.preco),
+    }));
+    const milhares = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    // A barra anda de 50 em 50 m² nos jardins pequenos e aos saltos maiores nos grandes
+    const PASSOS: number[] = [];
+    for (let a = 100; a <= 7500; a += a < 1000 ? 50 : a < 3000 ? 100 : 250) PASSOS.push(a);
+    barra.max = String(PASSOS.length - 1);
+    const lerBarra = () => PASSOS[Number(barra.value)];
+    const acertarBarra = (area: number) => {
+      let i = PASSOS.findIndex((p) => p >= area);
+      if (i < 0) i = PASSOS.length - 1;
+      barra.value = String(i);
+      barra.setAttribute('aria-valuetext', area ? milhares(area) + ' m²' : 'por indicar');
+    };
+
+    // Sem valor escrito, fica escolhido "Ainda não sei"
+    const acertarValor = () => {
+      const valor = Number(campoValor.value);
+      semValor.checked = !(valor > 0);
+      barraValor.value = String(valor || 500);
+      barraValor.setAttribute('aria-valuetext', valor > 0 ? milhares(valor) + ' €' : 'ainda não sei');
+    };
+
+    const NOTAS: Record<Nota, string> = {
+      '': '',
+      fio: 'Instalado com fio no perímetro, não precisa de Wi-Fi em todo o relvado.',
+      movel: 'Traz rede móvel, por isso não precisa de Wi-Fi em todo o relvado.',
+      reforco: 'Precisa de reforçar o Wi-Fi no jardim ou de um módulo de rede móvel, não incluídos no valor.',
+      confirmar: 'Precisa de Wi-Fi em todo o relvado. Confirmamos isso na visita.',
+    };
+    const escolhido = (nome: string) => form.querySelector<HTMLInputElement>(`input[name="${nome}"]:checked`)?.value;
+
+    const atualizar = () => {
+      const area = Math.floor(Number(campo.value)) || 0;
+      const declive = escolhido('declive');
+      const wifi = escolhido('wifi');
+      const valor = Math.floor(Number(campoValor.value)) || 0;
+
+      // As respostas ficam no endereço: ao voltar atrás de uma ficha, continua tudo preenchido
+      const estado = new URLSearchParams();
+      if (area > 0) estado.set('area', String(area));
+      if (declive) estado.set('declive', declive);
+      if (wifi) estado.set('wifi', wifi);
+      if (valor > 0) estado.set('valor', String(valor));
+      const texto = estado.toString();
+      history.replaceState(null, '', location.pathname + (texto ? '?' + texto : ''));
+
+      const faltam = [area > 0 ? '' : 'a área', declive ? '' : 'a inclinação', wifi ? '' : 'o Wi-Fi'].filter(Boolean);
+      const completo = faltam.length === 0;
+      const titulo = el('aj-titulo');
+      const aviso = el('aj-aviso');
+      const espera = el('aj-espera');
+      espera.hidden = completo;
+      if (!completo) {
+        espera.textContent = faltam.length === 3
+          ? 'Responda às perguntas 1, 2 e 3 e as sugestões aparecem aqui.'
+          : 'Falta indicar ' + faltam.join(' e ') + '.';
+      }
+
+      const r = completo ? escolher(robots, { area, declive: declive!, wifi: wifi!, valor: valor > 0 ? valor : null }) : null;
+      cartoes.forEach((c) => (c.hidden = true));
+      r?.sugestoes.forEach((s) => {
+        const c = cartoes.find((x) => x.dataset.id === s.id)!;
+        c.hidden = false;
+        c.querySelector('.aj-capacidade')!.textContent = `Até ${milhares(s.area)} m² e inclinações até ${c.dataset.declive}%.`;
+        const nota = c.querySelector<HTMLElement>('.aj-nota')!;
+        nota.textContent = NOTAS[s.nota];
+        nota.hidden = !s.nota;
+        c.querySelector<HTMLElement>('.aj-etiqueta')!.hidden = r.maisEconomico !== s.id;
+        lista.append(c); // pela ordem das sugestões
+      });
+
+      const n = r?.sugestoes.length ?? 0;
+      let novoTitulo = 'Os modelos para o seu jardim';
+      const avisos: string[] = [];
+      if (r?.estado === 'visita') {
+        novoTitulo = 'Este jardim pede uma visita';
+        avisos.push('Nenhum modelo do site cobre sozinho esta área com esta inclinação. Fale connosco: vamos ao local e estudamos a solução, que pode passar por mais do que um robot.');
+      } else if (r?.estado === 'acima-do-valor') {
+        novoTitulo = 'O mais próximo do que procura';
+        avisos.push(`Nenhum modelo até ${milhares(valor)} € chega para este jardim. ` + (n === 1 ? 'Este é o mais económico que serve.' : 'Estes são os mais económicos que servem.'));
+      } else if (r) {
+        novoTitulo = n === 1 ? '1 modelo para o seu jardim' : `${n} modelos para o seu jardim`;
+      }
+      if (r && n > 0) {
+        const folga = r.sugestoes.every((s) => s.area >= area * 1.2);
+        if (!folga) avisos.push('Esta área fica perto do limite do robot, sem os 20% de folga que aconselhamos. Convém confirmar na visita.');
+        if (declive === 'nao-sei') avisos.push('Sem saber a inclinação, contámos com um terreno até 25%.');
+        if (declive === 'muito') avisos.push('Com mais de 40% de inclinação, confirmamos sempre no local se o robot aguenta.');
+      }
+      if (titulo.textContent !== novoTitulo) titulo.textContent = novoTitulo;
+      aviso.textContent = avisos.join(' ');
+      aviso.hidden = avisos.length === 0;
+      el('aj-visita').hidden = r?.estado !== 'visita';
+      el('aj-rodape').hidden = n === 0;
+
+      // O pedido de orçamento já leva o que foi respondido aqui
+      document.querySelectorAll<HTMLAnchorElement>('[data-orcamento]').forEach((a) => {
+        const destino = new URL(a.href);
+        if (area > 0) destino.searchParams.set('area', String(area));
+        const d = DECLIVES.find((x) => x.id === declive);
+        const w = REDES.find((x) => x.id === wifi);
+        if (d) destino.searchParams.set('declive', d.valor);
+        if (w) destino.searchParams.set('rede', w.valor);
+        a.href = destino.href;
+      });
+    };
+
+    // Respostas que venham no endereço
+    const inicial = new URLSearchParams(location.search);
+    const numeroInicial = (nome: string) => {
+      const n = Math.floor(Number(inicial.get(nome)));
+      return n > 0 && n <= 99999 ? String(n) : '';
+    };
+    campo.value = numeroInicial('area');
+    campoValor.value = numeroInicial('valor');
+    ['declive', 'wifi'].forEach((nome) => {
+      form.querySelectorAll<HTMLInputElement>(`input[name="${nome}"]`).forEach((i) => {
+        i.checked = i.value === inicial.get(nome);
+      });
+    });
+    acertarBarra(Number(campo.value));
+    acertarValor();
+
+    barra.addEventListener('input', () => {
+      campo.value = String(lerBarra());
+      barra.setAttribute('aria-valuetext', milhares(lerBarra()) + ' m²');
+      atualizar();
+    });
+    campo.addEventListener('input', () => { acertarBarra(Number(campo.value)); atualizar(); });
+    barraValor.addEventListener('input', () => { campoValor.value = barraValor.value; acertarValor(); atualizar(); });
+    campoValor.addEventListener('input', () => { acertarValor(); atualizar(); });
+    semValor.addEventListener('change', () => { campoValor.value = ''; acertarValor(); atualizar(); });
+    form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).type === 'radio') atualizar(); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); });
+    atualizar();
+  </script>
+
+  <style>
+.aj-topo { padding: 2.75rem 0; }
+.aj-topo p { margin-bottom: 0; }
+.wrap.aj-pagina { padding-top: 2rem; }
+.aj { display: grid; overflow: hidden; background: #fff; border: 1px solid var(--linha); border-radius: 18px; box-shadow: 0 14px 34px -18px rgba(22, 58, 45, .35); }
+@media (min-width: 900px) { .aj { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
+
+.aj-perguntas { display: grid; gap: 1.6rem; align-content: start; min-width: 0; padding: 1.75rem; background: #f1f5f2; }
+.aj-grupo { min-width: 0; margin: 0; padding: 0; border: 0; }
+.aj-rotulo { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; padding: 0; color: var(--tinta); font-family: var(--f-sub); font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.aj-rotulo .num { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; color: #fff; font-size: .8125rem; background: var(--verde); border-radius: 50%; }
+.aj-ajuda { margin: .5rem 0 0; color: var(--cinza); font-size: .8125rem; line-height: 1.45; }
+.aj-area { display: flex; align-items: center; gap: 1rem; }
+.aj-area input[type="range"] { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--verde); cursor: pointer; }
+.aj-numero { display: flex; align-items: center; gap: .3rem; padding-right: .75rem; font-weight: 700; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 10px; }
+.aj-numero:focus-within { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(22, 58, 45, .12); }
+.aj-numero input { width: 4.4rem; min-height: 2.75rem; padding: 0 0 0 .5rem; color: var(--tinta); font: inherit; font-size: 1.0625rem; text-align: right; background: none; border: 0; outline: none; appearance: textfield; -moz-appearance: textfield; }
+.aj-numero input::-webkit-inner-spin-button, .aj-numero input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.aj-opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.aj-sem-valor { margin-top: .5rem; }
+.aj-opcao { position: relative; cursor: pointer; }
+.aj-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.aj-opcao span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; min-height: 2.75rem; align-content: center; padding: .3rem 1rem; color: var(--tinta); font-family: var(--f-sub); font-weight: 600; font-size: .9063rem; line-height: 1.3; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; transition: border-color .2s, background .2s, color .2s; }
+.aj-opcao small { color: var(--cinza); font-weight: 500; font-size: .75rem; }
+.aj-opcao input:checked + span { color: #fff; background: var(--verde); border-color: var(--verde); }
+.aj-opcao input:checked + span small { color: #cfe0d7; }
+.aj-opcao input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
+@media (hover: hover) { .aj-opcao span:hover { border-color: var(--verde); } }
+
+.aj-resultado { display: grid; gap: 1rem; align-content: start; min-width: 0; padding: 1.75rem; }
+.aj-resultado > p { margin: 0; }
+.aj-resultado h2 { margin: 0; font-size: 1.4rem; }
+.aj-resultado [hidden] { display: none; }
+.aj-espera { max-width: none; padding: 2.5rem 1.5rem; color: var(--cinza); text-align: center; border: 2px dashed var(--linha); border-radius: 14px; }
+.aj-aviso { max-width: none; padding: .85rem 1.1rem; color: var(--tinta); font-size: .9375rem; line-height: 1.5; background: #fdf3d3; border-radius: 10px; }
+.aj-lista { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.aj-cartao { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem; border: 1.5px solid var(--linha); border-radius: 14px; }
+.aj-cartao img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.aj-cartao h3 { margin: 0 0 .25rem; font-family: var(--f-titulo); font-weight: 700; font-size: 1.125rem; }
+.aj-etiqueta { width: fit-content; margin: 0 0 .35rem; padding: .1rem .65rem; color: var(--banner-texto); font-family: var(--f-sub); font-weight: 700; font-size: .75rem; background: var(--banner-fundo); border-radius: 999px; }
+.aj-texto { margin: 0 0 .5rem; color: var(--cinza); font-size: .9063rem; line-height: 1.5; }
+.aj-nota { margin: 0 0 .5rem; padding-left: .7rem; color: var(--tinta); font-size: .875rem; line-height: 1.45; border-left: 3px solid var(--banner-fundo); }
+.aj-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin: .6rem 0 0; }
+.aj-botoes .botao { padding: .5rem 1.1rem; font-size: .9375rem; }
+.aj-botoes a:not(.botao) { padding: .5rem 0; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; }
+.aj-rodape { color: var(--cinza); font-size: .8438rem; line-height: 1.55; }
+.aj-rodape a { color: var(--verde); font-weight: 600; }
+@media (max-width: 639px) {
+  .aj-topo { padding: 1.75rem 0; }
+  .wrap.aj-pagina { padding-top: 1.25rem; padding-bottom: 3rem; }
+  .aj-perguntas, .aj-resultado { padding: 1.25rem 1.1rem; }
+  .aj-cartao { grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 1rem; }
+  .aj-cartao img { width: 9rem; }
+}
+  </style>
+</Base>

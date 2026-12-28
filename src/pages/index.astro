@@ -81,7 +81,10 @@ const emCampanha = await produtosEmCampanha();
       <div>
         <h2>Robots corta-relva Husqvarna<sup class="reg">®</sup></h2>
         <p>Instalação profissional, assistência técnica e acompanhamento especializado.</p>
-        <p><a class="botao" href={u('/robots/')}>Ver Robots</a></p>
+        <p class="acoes">
+          <a class="botao" href={u('/robots/')}>Ver Robots</a>
+          <a class="botao sec" href={u('/escolher-robot/')}>Que robot escolher?</a>
+        </p>
       </div>
       <Carrossel rotulo="Robots em destaque">
         {robotsCarrossel.map((r) => (

@@ -7,6 +7,8 @@ galeria: ["/imagens/automower-305e-nera-000.jpg", "/imagens/automower-305e-nera-
 areaMaxima: 600
 decliveMaximo: 30
 ligacao: ["Bluetooth", "Wi-Fi"]
+delimitacao: "escolha"
+vantagem: "Corta junto às margens (EdgeCut)."
 preco: 2213.47
 precoCampanha: 1499.00
 destaque: true
@@ -50,4 +52,4 @@ Não tem Wi-Fi em todo o seu jardim? Não há problema. Compre o **módulo de co
 - **Bateria**: Li-Ion 2 Ah
 - **Resistência à água**: IPX5 (lavável com mangueira)
 - **Conectividade**: Bluetooth® e Wi-Fi
-- **Sistema de carregamento**: Automático
+- **Sistema de carregamento**: Automático

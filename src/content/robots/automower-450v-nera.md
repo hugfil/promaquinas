@@ -7,6 +7,8 @@ galeria: ["/imagens/automower-450v-nera-000.jpg", "/imagens/automower-450v-nera-
 areaMaxima: 7500
 decliveMaximo: 50
 ligacao: ["Bluetooth", "Wi-Fi", "Rede móvel"]
+delimitacao: "sem-fio"
+vantagem: "Gama profissional, com grande autonomia."
 preco: 5457.97
 destaque: true
 ordem: 5
