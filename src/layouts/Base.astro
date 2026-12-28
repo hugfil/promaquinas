@@ -36,11 +36,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // As fichas passam a imagem do produto (só jpg ou png, que é o que as redes aceitam); as outras páginas usam a imagem da loja.
 const imagemProduto = Boolean(imagem) && /\.(jpe?g|png)$/i.test(imagem as string);
 const imagemPartilha = new URL(u(imagemProduto ? (imagem as string) : '/imagens/partilha.jpg'), Astro.site).href;
+// "icone", "nota" e "etiqueta" só aparecem no menu dos ecrãs pequenos (o ícone de "Início" aparece sempre)
 const nav = [
-  { href: '/', texto: 'Início', icone: true },
-  { href: '/robots/', texto: 'Robots', dica: 'Robots corta-relva' },
-  { href: '/produtos/', texto: 'Outros produtos' },
-  { href: '/campanhas/', texto: 'Campanhas' },
+  { href: '/', texto: 'Início', casa: true },
+  { href: '/robots/', texto: 'Robots', dica: 'Robots corta-relva', icone: 'robot', nota: 'Corta-relva automáticos' },
+  { href: '/produtos/', texto: 'Outros produtos', icone: 'serra', nota: 'Motosserras, roçadoras…' },
+  { href: '/campanhas/', texto: 'Campanhas', icone: 'campanha', nota: destaque ? prazo : undefined, etiqueta: true },
   { href: '/orcamento/', texto: 'Pedir Orçamento', cta: true },
 ];
 ---
@@ -88,17 +89,31 @@ const nav = [
     <header class="topo">
       <div class="wrap">
         <a class="marca" href={u('/')} aria-label="Promaquinas, página inicial"><Logo variante="cabecalho" /></a>
-        <nav aria-label="Principal">
+        <!-- Só em ecrãs pequenos: atalho para o orçamento e botão que abre o menu -->
+        <a class="topo-cta" href={u('/orcamento/')} aria-label="Pedir Orçamento" aria-current={caminho.startsWith('/orcamento/') ? 'page' : undefined}>Orçamento</a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path class="menu-l1" d="M4 7h16" /><path class="menu-l2" d="M4 12h16" /><path class="menu-l3" d="M4 17h16" /></svg>
+        </button>
+        <nav id="menu-principal" aria-label="Principal">
           {nav.map((n) => (
-            <a href={u(n.href)} class={n.cta ? 'nav-cta' : undefined} title={n.dica ?? (n.icone ? n.texto : undefined)} aria-current={(n.href === '/' ? caminho === '/' : caminho.startsWith(n.href)) ? 'page' : undefined}>
-              {n.icone ? (
-                <>
-                  <svg class="nav-icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg>
-                  <span class="so-leitores">{n.texto}</span>
-                </>
-              ) : n.texto}
+            <a href={u(n.href)} class={n.cta ? 'nav-cta' : undefined} title={n.dica ?? (n.casa ? n.texto : undefined)} aria-current={(n.href === '/' ? caminho === '/' : caminho.startsWith(n.href)) ? 'page' : undefined}>
+              {n.casa && <svg class="nav-icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></svg>}
+              {n.icone && (
+                <svg class="nav-icone nav-so-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                  {n.icone === 'robot' && <><path d="M3 15.5c0-4.5 3.2-7.5 8-7.5h2.5c4.3 0 7.5 2.7 7.5 6v1.5h-3" /><path d="M11.5 15.5h2" /><circle cx="7.25" cy="15.75" r="3" /><circle cx="15.75" cy="16.75" r="2" /><path d="M10.5 8V6h3" /></>}
+                  {n.icone === 'serra' && <><rect x="2.5" y="10" width="8.5" height="7.5" rx="1.5" /><path d="M11 12h9a1.9 1.9 0 0 1 0 3.8h-9" /><path d="M4 10V8.5A2 2 0 0 1 6 6.5h3.5a2 2 0 0 1 2 2V10" /><path d="M14 12v-1M17 12v-1M20 12v-1M14 16.8v-1M17 16.8v-1M20 16.8v-1" /></>}
+                  {n.icone === 'campanha' && <><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z" transform="translate(.7 .7) scale(.95)" /><circle cx="7.7" cy="7.7" r="1.3" fill="currentColor" /></>}
+                </svg>
+              )}
+              <span class={n.casa ? 'so-leitores' : undefined}>{n.texto}</span>
+              {n.nota && <span class:list={['nav-nota', 'nav-so-menu', { 'nav-etiqueta': n.etiqueta }]} aria-hidden="true">{n.nota}</span>}
             </a>
           ))}
+          <!-- Pormenor do menu dos ecrãs pequenos: um robot corta a relva quando o menu abre -->
+          <span class="menu-relva nav-so-menu" aria-hidden="true">
+            <span class="menu-relva-alta"></span>
+            <svg class="menu-robot" viewBox="0 0 40 22" width="40" height="22"><path d="M2 16C2 8.5 8 4 17 4h5c9 0 15 4.5 16 10v2z" fill="#3a4240" /><path d="M13 5.5c3-1 9-1 13 .3l-2 3.2h-9z" fill="#5c6764" /><circle cx="33.5" cy="12" r="1.5" fill="#F5B301" /><circle cx="11" cy="16" r="5.5" fill="#222" /><circle cx="11" cy="16" r="2.2" fill="#8d9895" /><circle cx="30" cy="18.5" r="3" fill="#222" /></svg>
+          </span>
         </nav>
       </div>
     </header>
@@ -109,6 +124,28 @@ const nav = [
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
     <script>
+      // Menu em ecrãs pequenos: abre no botão; fecha no botão, com Esc, ao tocar fora ou ao sair do menu com o teclado
+      const topo = document.querySelector<HTMLElement>('header.topo');
+      const botaoMenu = document.getElementById('menu-botao');
+      if (topo && botaoMenu) {
+        const aberto = () => topo.classList.contains('menu-aberto');
+        const mudarMenu = (abrir: boolean) => {
+          topo.classList.toggle('menu-aberto', abrir);
+          botaoMenu.setAttribute('aria-expanded', String(abrir));
+        };
+        botaoMenu.addEventListener('click', () => mudarMenu(!aberto()));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && aberto()) { mudarMenu(false); botaoMenu.focus(); }
+        });
+        document.addEventListener('click', (e) => {
+          if (aberto() && !topo.contains(e.target as Node)) mudarMenu(false);
+        });
+        topo.addEventListener('focusout', (e) => {
+          if (aberto() && e.relatedTarget && !topo.contains(e.relatedTarget as Node)) mudarMenu(false);
+        });
+        // Ao voltar atrás no browser, a página pode reaparecer com o menu aberto
+        window.addEventListener('pageshow', () => mudarMenu(false));
+      }
       // Animações de entrada ao fazer scroll e parallax suave no topo (desligados com "reduzir movimento")
       const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduzir && 'IntersectionObserver' in window) {
