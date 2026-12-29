@@ -156,6 +156,7 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
     const grupos = ligacoes.map((a) => document.getElementById(a.hash.slice(1))!);
     const faixa = document.querySelector<HTMLElement>('.banner');
     let topo = 0;
+    let aberta: HTMLDetailsElement | null = null; // última pergunta aberta, enquanto estiver à vista
     const acompanhar = () => {
       const presa = getComputedStyle(barra).position === 'sticky' && barra.getBoundingClientRect().top <= topo + 1;
       barra.classList.toggle('presa', presa);
@@ -163,6 +164,12 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
       const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let atual = noFim ? grupos.length - 1 : 0;
       if (!noFim) grupos.forEach((g, i) => { if (g.getBoundingClientRect().top <= linha) atual = i; });
+      // a pergunta que se abriu manda no destaque, mesmo que o tema anterior ainda esteja no ecrã
+      if (aberta) {
+        const c = aberta.getBoundingClientRect();
+        if (aberta.open && c.bottom > linha - 60 && c.top < window.innerHeight) atual = grupos.findIndex((g) => g.contains(aberta));
+        else aberta = null;
+      }
       ligacoes.forEach((a, i) => { if (presa && i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
     const medir = () => {
@@ -176,6 +183,32 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
       barra.classList.remove('a-medir');
       acompanhar();
     };
+    // Ao abrir uma pergunta, a que estava aberta mais acima fecha-se e a página sobe. Para a nova não ir parar atrás dos
+    // temas fixos, mantém-se onde estava (ou logo por baixo deles) enquanto dura a animação. Se a resposta não couber
+    // por baixo, a pergunta sobe o necessário para se ler até ao fim, sem ficar debaixo do botão "Voltar ao topo".
+    const MARGEM_FUNDO = 84;
+    let ancora = 0;
+    const segurar = (item: HTMLElement, summary: HTMLElement) => {
+      const inicio = summary.getBoundingClientRect().top;
+      const fim = performance.now() + 450;
+      const passo = () => {
+        const limite = getComputedStyle(barra).position === 'sticky' ? topo + ligacoes[0].offsetHeight + 24 : topo + 12;
+        const cabe = window.innerHeight - MARGEM_FUNDO - item.offsetHeight;
+        const desvio = summary.getBoundingClientRect().top - Math.max(Math.min(inicio, cabe), limite);
+        if (Math.abs(desvio) >= 1) window.scrollBy({ top: desvio, behavior: 'instant' });
+        if (performance.now() < fim) ancora = requestAnimationFrame(passo);
+      };
+      cancelAnimationFrame(ancora);
+      ancora = requestAnimationFrame(passo);
+    };
+    itens.forEach((item) => {
+      const summary = item.querySelector('summary')!;
+      summary.addEventListener('click', () => { if (!item.open) { aberta = item; segurar(item, summary); } });
+    });
+    ligacoes.forEach((a) => a.addEventListener('click', () => { aberta = null; cancelAnimationFrame(ancora); }));
+    // se a pessoa mexer na página entretanto, manda ela
+    ['wheel', 'touchmove'].forEach((e) => window.addEventListener(e, () => cancelAnimationFrame(ancora), { passive: true }));
+
     window.addEventListener('scroll', acompanhar, { passive: true });
     window.addEventListener('resize', medir);
     document.fonts?.ready.then(medir);
