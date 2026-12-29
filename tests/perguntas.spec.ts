@@ -42,6 +42,57 @@ test.describe('perguntas frequentes', () => {
     });
   }
 
+  for (const [ecra, viewport] of Object.entries({ computador: { width: 1280, height: 720 }, telemóvel: { width: 390, height: 700 } })) {
+    test(`a pergunta aberta nunca fica atrás dos temas fixos (${ecra})`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/perguntas-frequentes/');
+      const ids = await page.locator('details.pf-item').evaluateAll((l) => l.map((d) => d.id));
+      // de cima para baixo, cada pergunta aberta fecha a anterior, que está por cima, e faz subir a página
+      for (const id of ids) {
+        const summary = page.locator(`#${id} summary`);
+        // põe a pergunta logo por baixo da barra: o pior caso
+        await summary.evaluate((el) => {
+          const barra = document.querySelector('.pf-temas a')!.getBoundingClientRect();
+          window.scrollBy({ top: el.getBoundingClientRect().top - barra.bottom - 24, behavior: 'instant' });
+        });
+        await page.waitForTimeout(100);
+        await summary.click();
+        await page.waitForTimeout(600); // fim da animação
+        const folga = await summary.evaluate((el) => el.getBoundingClientRect().top - document.querySelector('.pf-temas a')!.getBoundingClientRect().bottom);
+        expect.soft(folga, id).toBeGreaterThanOrEqual(0);
+      }
+    });
+  }
+
+  for (const [ecra, viewport] of Object.entries({ computador: { width: 1280, height: 720 }, telemóvel: { width: 390, height: 700 } })) {
+    test(`uma pergunta aberta no fundo do ecrã sobe até se ler e acende o seu tema (${ecra})`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/perguntas-frequentes/');
+      const ids = await page.locator('details.pf-item').evaluateAll((l) => l.map((d) => d.id));
+      for (const id of ids) {
+        const summary = page.locator(`#${id} summary`);
+        // põe a pergunta junto ao fundo do ecrã: a resposta não cabe
+        await summary.evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().bottom - window.innerHeight + 8, behavior: 'instant' }));
+        await page.waitForTimeout(100);
+        await summary.click({ position: { x: 60, y: 20 } });
+        await page.waitForTimeout(600); // fim da animação
+        const r = await page.locator(`#${id}`).evaluate((el) => {
+          const c = el.getBoundingClientRect();
+          const temas = document.querySelector('.pf-temas')!;
+          const barra = temas.querySelector('a')!.getBoundingClientRect().bottom;
+          return {
+            tapada: c.top < barra,
+            // visível até ao fim ou, se for mais alta do que o ecrã, encostada aos temas
+            legivel: c.bottom <= window.innerHeight || c.top - barra < 40,
+            tema: temas.classList.contains('presa') ? temas.querySelector('[aria-current]')?.getAttribute('href') : '#' + el.closest('section')!.id,
+            esperado: '#' + el.closest('section')!.id,
+          };
+        });
+        expect.soft(r, id).toEqual({ tapada: false, legivel: true, tema: r.esperado, esperado: r.esperado });
+      }
+    });
+  }
+
   test('uma ligação direta abre a pergunta certa', async ({ page }) => {
     await page.goto('/perguntas-frequentes/#inverno');
     await expect(page.locator('#inverno .pf-resposta')).toBeVisible();
