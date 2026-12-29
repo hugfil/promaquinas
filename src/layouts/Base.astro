@@ -11,6 +11,7 @@ import { u, data } from '../lib/url';
 import Logo from '../components/Logo.astro';
 import Rodape from '../components/Rodape.astro';
 import DadosEmpresa from '../components/DadosEmpresa.astro';
+import { contactos } from '../lib/empresa';
 
 interface Props { titulo: string; descricao?: string; noindex?: boolean; imagem?: string; }
 const { titulo, descricao = 'Robots corta-relva Husqvarna e outros equipamentos para o jardim. Revendedor oficial Husqvarna®, especialista Automower® e assistência técnica.', noindex = false, imagem } = Astro.props;
@@ -109,6 +110,12 @@ const nav = [
               {n.nota && <span class:list={['nav-nota', 'nav-so-menu', { 'nav-etiqueta': n.etiqueta }]} aria-hidden="true">{n.nota}</span>}
             </a>
           ))}
+          <!-- Só no menu dos ecrãs pequenos e com a loja aberta (quem mostra é o Rodape.astro) -->
+          <a class="nav-ligar nav-so-menu" data-ligar hidden href={'tel:' + contactos.telefoneLigacao}>
+            <svg class="nav-icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.6 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+            <span>Ligar para a loja <span class="ponto-aberto" aria-hidden="true"></span></span>
+            <span class="nav-nota nav-so-menu">Aberto agora · {contactos.telefoneNota}</span>
+          </a>
           <!-- Pormenor do menu dos ecrãs pequenos: um robot corta a relva quando o menu abre -->
           <span class="menu-relva nav-so-menu" aria-hidden="true">
             <span class="menu-relva-alta"></span>
@@ -170,8 +177,10 @@ const nav = [
       // Botão "Voltar ao topo": aparece depois de descer um pouco
       const voltar = document.getElementById('topo-voltar');
       if (voltar) {
-        // Anel de progresso do scroll e destaque (âmbar + halo) quando está por cima de zonas escuras
+        // Anel de progresso do scroll e destaque (âmbar + halo) por cima do rodapé, ou seja, no fim da página.
+        // Por cima dos painéis verdes (data-fundo-escuro) continua verde e o anel passa a branco. O contorno branco está sempre lá: só se nota por cima de coisas verdes ou escuras.
         const escuros = Array.from(document.querySelectorAll<HTMLElement>('footer.rodape, .hero:not(.claro)'));
+        const paineis = Array.from(document.querySelectorAll<HTMLElement>('[data-fundo-escuro]'));
         let pendenteVoltar = false;
         const atualizarVoltar = () => {
           pendenteVoltar = false;
@@ -180,11 +189,13 @@ const nav = [
           voltar.style.setProperty('--progresso', progresso.toFixed(1));
           voltar.classList.toggle('ativo', window.scrollY > 600);
           const r = voltar.getBoundingClientRect();
-          const sobreEscuro = escuros.some((el) => {
+          const porCimaDe = (el: HTMLElement) => {
             const e = el.getBoundingClientRect();
-            return e.top < r.bottom && e.bottom > r.top;
-          });
+            return e.top < r.bottom && e.bottom > r.top && e.left < r.right && e.right > r.left;
+          };
+          const sobreEscuro = escuros.some(porCimaDe);
           voltar.classList.toggle('sobre-escuro', sobreEscuro);
+          voltar.classList.toggle('sobre-painel', !sobreEscuro && paineis.some(porCimaDe));
         };
         window.addEventListener('scroll', () => {
           if (pendenteVoltar) return;

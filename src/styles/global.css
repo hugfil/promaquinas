@@ -128,6 +128,8 @@ header.topo nav a.nav-cta[aria-current] { color: var(--verde); background: #fff;
 }
 @media (max-width: 480px) { .js header.topo .logo { --logo-h: 38px; gap: .5rem; } .js .topo-cta { padding: 0 .8rem; } }
 @media (max-width: 359px) { .js .topo-cta { display: none; } } /* sem espaço: fica só dentro do menu */
+.js header.topo nav a.nav-ligar[hidden] { display: none; }
+.nav-ligar .ponto-aberto, .ligar-agora .ponto-aberto { display: inline-block; margin-left: .35rem; vertical-align: .08em; }
 @media (min-width: 360px) and (max-width: 899px) { .js header.topo nav a.nav-cta { display: none; } } /* já está ao lado do botão do menu */
 @media (prefers-reduced-motion: reduce) { .menu-botao path, .js header.topo nav { transition: none; } .menu-aberto .menu-relva-alta, .menu-aberto .menu-robot { animation: none; } }
 
@@ -565,6 +567,18 @@ footer.rodape .legais a:hover { color: #fff; text-decoration: underline; text-un
 .mapa-estado[hidden] { display: none; }
 /* espaço invisível com a altura da etiqueta do Horário, para o título dos Contactos ficar à mesma altura do título do Horário */
 .estado-vazio { visibility: hidden; }
+/* Ponto verde a pulsar do "Ligar agora", igual ao do horário (o verde é mais escuro, por estar sobre branco) */
+.ponto-aberto { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #1f9d62; }
+.ponto-aberto::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: estado-onda 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ponto-aberto::after { animation: none; opacity: 0; } }
+/* Fichas: pedido e, no telemóvel com a loja aberta, "Ligar agora" */
+.ficha-acoes { display: flex; flex-wrap: wrap; align-items: stretch; gap: .75rem; margin: 1rem 0; }
+.ligar-agora { display: none; }
+@media (max-width: 899px) {
+  .ligar-agora:not([hidden]) { display: inline-flex; align-items: center; gap: .7rem; padding: .45rem 1.1rem; color: var(--verde); font-family: var(--f-sub); font-weight: 600; line-height: 1.25; text-decoration: none; background: #fff; border: 2px solid var(--verde); border-radius: 4px; }
+  .ligar-agora small { display: block; color: var(--cinza); font-weight: 500; font-size: .75rem; }
+}
+@media (max-width: 480px) { .ficha-acoes > a { flex: 1 1 100%; justify-content: center; text-align: center; } .ligar-agora > span { text-align: left; } }
 .mapa-onda { transform-box: fill-box; transform-origin: center; animation: mapa-onda 2.6s ease-out infinite; }
 .mapa-onda-2 { animation-delay: 1.3s; }
 @keyframes mapa-onda { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
@@ -600,11 +614,12 @@ footer.rodape .legais a:hover { color: #fff; text-decoration: underline; text-un
 .prosa :where(h2, h3) { margin-top: 2rem; }
 
 /* Botão "Voltar ao topo" */
-.topo-voltar { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; background: var(--verde); border: 0; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, background .2s, color .2s; --anel: var(--verde); --trilho: rgba(22, 58, 45, .18); }
+.topo-voltar { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; padding: 0; color: #fff; background: var(--verde); border: 0; border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 2px #fff, 0 4px 14px rgba(0, 0, 0, .3); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, background .2s, color .2s; --anel: var(--verde); --trilho: rgba(22, 58, 45, .18); }
 /* Anel à volta do botão que vai enchendo com o scroll */
 .topo-voltar::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(var(--anel) calc(var(--progresso, 0) * 1%), var(--trilho) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
 /* Por cima de zonas escuras (rodapé, topo verde): âmbar do banner com halo a pulsar */
-.topo-voltar.sobre-escuro { --anel: var(--banner-fundo); --trilho: rgba(255, 255, 255, .3); color: var(--verde); background: var(--banner-fundo); animation: topo-halo 2s ease-out infinite; }
+.topo-voltar.sobre-escuro { box-shadow: 0 4px 14px rgba(0, 0, 0, .25); --anel: var(--banner-fundo); --trilho: rgba(255, 255, 255, .3); color: var(--verde); background: var(--banner-fundo); animation: topo-halo 2s ease-out infinite; }
+.topo-voltar.sobre-painel { --anel: #fff; --trilho: rgba(255, 255, 255, .35); }
 .topo-voltar.sobre-escuro:hover { background: #ffc933; }
 @keyframes topo-halo { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--banner-fundo) 60%, transparent), 0 4px 14px rgba(0, 0, 0, .25); } 70%, 100% { box-shadow: 0 0 0 14px transparent, 0 4px 14px rgba(0, 0, 0, .25); } }
 .topo-voltar.ativo { opacity: 1; visibility: visible; transform: none; }

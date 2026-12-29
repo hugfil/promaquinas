@@ -125,7 +125,7 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
         ))}
       </div>
 
-      <aside class="pf-ajuda" aria-label="Falar connosco">
+      <aside class="pf-ajuda" data-fundo-escuro aria-label="Falar connosco">
         <h2>Ficou com dúvidas?</h2>
         <p>Diga-nos como é o seu jardim e ajudamos a escolher.</p>
         <a class="pf-contacto" href={'tel:' + contactos.telefoneLigacao}><Fragment set:html={icone('telefone')} /><span>{contactos.telefone}<small>{contactos.telefoneNota}</small></span></a>
@@ -203,7 +203,9 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
     };
     itens.forEach((item) => {
       const summary = item.querySelector('summary')!;
-      summary.addEventListener('click', () => { if (!item.open) { aberta = item; segurar(item, summary); } });
+      summary.addEventListener('click', () => { if (!item.open) segurar(item, summary); });
+      // o destaque acerta-se ao abrir e ao fechar, mesmo que a página não se mexa
+      item.addEventListener('toggle', () => { if (item.open) aberta = item; acompanhar(); });
     });
     ligacoes.forEach((a) => a.addEventListener('click', () => { aberta = null; cancelAnimationFrame(ancora); }));
     // se a pessoa mexer na página entretanto, manda ela

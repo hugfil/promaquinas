@@ -5,6 +5,7 @@ import { u } from '../../lib/url';
 import Galeria from '../../components/Galeria.astro';
 import EmCampanha from '../../components/EmCampanha.astro';
 import Preco from '../../components/Preco.astro';
+import LigarAgora from '../../components/LigarAgora.astro';
 import NotaCampanha from '../../components/NotaCampanha.astro';
 import { produtosEmCampanha } from '../../lib/campanhas';
 import NomeMarca from '../../components/NomeMarca.astro';
@@ -39,6 +40,6 @@ const assunto = encodeURIComponent(`Pedido de informações: ${d.nome}`);
     <Galeria imagens={d.galeria} nome={d.nome} id="galeria-produto" semTitulo />
     <FichaDestaques destaques={d.destaques} caracteristicas={d.caracteristicas} galeria={d.galeria} galeriaId="galeria-produto" produto={'produtos/' + produto.id} />
     <div class="prosa"><Content /><NotaCampanha chave={'produtos/' + produto.id} precoCampanha={d.precoCampanha} /></div>
-    <p><a class="botao" href={`mailto:${contactos.email}?subject=${assunto}`}>Pedir informações</a></p>
+    <div class="ficha-acoes"><a class="botao" href={`mailto:${contactos.email}?subject=${assunto}`}>Pedir informações</a><LigarAgora /></div>
   </div>
 </Base>
