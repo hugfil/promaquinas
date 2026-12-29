@@ -126,3 +126,17 @@ test.describe('comparador', () => {
     });
   }
 });
+
+for (const [ficha, lista, nome] of [
+  ['/robots/automower-450v-nera/', '/robots/', 'Voltar aos robots'],
+  ['/produtos/motosserra-130/', '/produtos/', 'Voltar a outros produtos'],
+]) {
+  test(`fichas: o botão "${nome}" leva à lista`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(ficha);
+    const botao = page.getByRole('link', { name: nome, exact: true });
+    expect((await botao.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await botao.click();
+    await expect(page).toHaveURL(new RegExp(lista + '$'));
+  });
+}

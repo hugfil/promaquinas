@@ -1,0 +1,12 @@
+---
+// Botão "Voltar a…", igual nas fichas dos robots, nos outros produtos e no comparador
+import { u } from '../lib/url';
+const { para } = Astro.props as { para: string };
+---
+<a class="voltar" href={u(para)}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg><slot /></a>
+
+<style>
+.voltar { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.2rem 0 1rem; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; text-decoration: none; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
+.voltar svg { flex: none; transition: transform .2s ease-out; }
+@media (hover: hover) { .voltar:hover { color: #fff; background: var(--verde); border-color: var(--verde); } .voltar:hover svg { transform: translateX(-3px); } }
+</style>

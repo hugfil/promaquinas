@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { u } from '../../lib/url';
+import Voltar from '../../components/Voltar.astro';
 import Galeria from '../../components/Galeria.astro';
 import EmCampanha from '../../components/EmCampanha.astro';
 import Preco from '../../components/Preco.astro';
@@ -27,7 +28,7 @@ const assunto = encodeURIComponent(`Pedido de informações: ${d.nome}`);
 ---
 <Base titulo={d.tipo ? `${d.nome}, ${d.tipo.toLowerCase()}` : d.nome} descricao={descricao} imagem={d.imagem}>
   <div class="wrap">
-    <p><a href={u('/produtos/')}>Voltar a outros produtos</a></p>
+    <p><Voltar para="/produtos/">Voltar a outros produtos</Voltar></p>
     {emCampanha && <p class="pill-ficha"><EmCampanha /></p>}
     <h1><NomeMarca texto={d.nome} /></h1>
     <p class="etiquetas">
