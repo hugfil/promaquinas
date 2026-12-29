@@ -40,8 +40,9 @@ export const redes: { nome: 'Instagram' | 'YouTube'; url: string }[] = [
   { nome: 'YouTube', url: 'https://www.youtube.com/@lojapromaquinas' },  
 ];
 
-// Ligações legais da última linha do rodapé
+// Ligações da última linha do rodapé (ajuda e informação legal)
 export const legais = [
+  { href: '/perguntas-frequentes/', texto: 'Perguntas frequentes' },
   { href: '/cookies/', texto: 'Política de cookies' },
   { href: '/privacidade/', texto: 'Política de privacidade' },
   { href: '/aviso-legal/', texto: 'Aviso legal' },

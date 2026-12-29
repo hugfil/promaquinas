@@ -209,11 +209,15 @@ header.topo nav a.nav-cta[aria-current] { color: var(--verde); background: #fff;
   .cartao.entra { animation: none; }
 }
 
-/* Convite para o ajudante "Qual robot escolher?", por cima dos filtros dos robots */
-.convite-ajudante { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; padding: .9rem 1rem .9rem 1.25rem; color: var(--tinta); text-decoration: none; background: #f1f5f2; border: 1px solid #cfdad3; border-radius: 12px; transition: border-color .2s; }
+/* Cartão por cima dos filtros dos robots: ajudante "Qual robot escolher?" e, mais discreta, a ligação para as perguntas frequentes */
+.convite-ajudante { display: grid; gap: .8rem; padding: .9rem 1rem .9rem 1.25rem; background: #f1f5f2; border: 1px solid #cfdad3; border-radius: 12px; }
+.convite-ajudante p { margin: 0; max-width: none; }
 .convite-ajudante b { color: var(--verde); font-family: var(--f-sub); }
-.convite-ajudante strong { padding: .5rem 1.1rem; color: #fff; font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; background: var(--verde); border-radius: 4px; }
-.convite-ajudante:hover { border-color: var(--verde); }
+.convite-ajudante .convite-duvidas { color: var(--cinza); font-size: .875rem; }
+.convite-duvidas a { color: var(--verde); }
+.convite-botao { padding: .55rem 1.1rem; color: #fff; font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; text-align: center; text-decoration: none; background: var(--verde); border-radius: 4px; transition: background .2s; }
+.convite-botao:hover { background: #24594a; }
+@media (min-width: 640px) { .convite-ajudante { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.5rem; align-items: center; } .convite-botao { grid-area: 1 / 2 / span 2; } }
 
 /* Barra de filtros compacta: chips para os filtros, controlo segmentado para ordenar */
 .filtros-barra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 1.5rem; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: .75rem 1rem; margin: 0 0 1.5rem; box-shadow: 0 4px 16px rgba(22, 58, 45, .05); }

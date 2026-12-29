@@ -14,6 +14,7 @@ export const paginasTipo = [
   '/',
   '/robots/',
   '/escolher-robot/',
+  '/perguntas-frequentes/',
   paginas.find((p) => /^\/robots\/.+/.test(p))!,
   '/produtos/',
   paginas.find((p) => /^\/produtos\/.+/.test(p))!,
