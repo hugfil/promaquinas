@@ -11,7 +11,7 @@ ordem: 64
 destaques:
   - "40,9 cm³ | Cilindrada"
   - "1,8 kW | Potência"
-  - "23 m/s | Velocidade da corrente à potência máx."
+  - "17,3 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Injeção por ar"
   - texto: "Motor X-TORQ® potente e eficiente"

@@ -11,7 +11,7 @@ ordem: 82
 destaques:
   - "39,1 cm³ | Cilindrada"
   - "1,9 kW | Potência"
-  - "20 m/s | Velocidade da corrente à potência máx."
+  - "20,2 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Alta capacidade de corte"
   - texto: "Sempre otimizada"
@@ -28,7 +28,7 @@ A Husqvarna 540 XP® Mark III é uma motosserra a gasolina ágil e leve da class
 - **Potência**: 1,9 kW
 - **Cilindrada**: 39,1 cm³
 - **Comprimento espada**: 35 cm
-- **Velocidade de corrente**: 20 m/s
+- **Velocidade de corrente**: 20,2 m/s
 - **Passo da corrente / Galga**: 3/8" mini
 - **Peso (sem corte, sem bateria)**: 4,1 kg
 - **AutoTune™**

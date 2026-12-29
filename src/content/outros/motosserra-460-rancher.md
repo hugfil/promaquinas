@@ -11,7 +11,7 @@ ordem: 65
 destaques:
   - "60,3 cm³ | Cilindrada"
   - "2,7 kW | Potência"
-  - "26,6 m/s | Velocidade da corrente à potência máx."
+  - "20 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Rancher® Series: Potente e Resistente"
   - texto: "Motor X-TORQ® potente e eficiente"

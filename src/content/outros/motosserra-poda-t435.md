@@ -11,7 +11,7 @@ ordem: 80
 destaques:
   - "35,2 cm³ | Cilindrada"
   - "1,5 kW | Potência"
-  - "25,4 m/s | Velocidade da corrente à potência máx."
+  - "19 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Motor X-TORQ® potente e eficiente"
   - texto: "Bomba de óleo regulável"

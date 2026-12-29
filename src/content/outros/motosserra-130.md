@@ -11,7 +11,7 @@ ordem: 60
 destaques:
   - "38 cm³ | Cilindrada"
   - "1,5 kW | Potência"
-  - "22,3 m/s | Velocidade da corrente à potência máx."
+  - "16,8 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Motor X-TORQ® potente e eficiente"
   - texto: "Tecnologia LowVib®"
