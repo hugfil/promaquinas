@@ -32,7 +32,7 @@ test.describe('menu', () => {
   for (const largura of [320, 390, 768, 1280]) {
     test(`nada sai do ecrã a ${largura} px`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 800 });
-      for (const caminho of ['/', '/robots/', '/escolher-robot/', '/perguntas-frequentes/', '/produtos/', '/campanhas/', '/orcamento/']) {
+      for (const caminho of ['/', '/robots/', '/escolher-robot/', '/perguntas-frequentes/', '/comparar/?modelos=308v,310e-nera,320-nera', '/produtos/', '/campanhas/', '/orcamento/']) {
         await page.goto(caminho);
         expect.soft(await page.evaluate(semDeslocamento), caminho).toBeLessThanOrEqual(0);
       }

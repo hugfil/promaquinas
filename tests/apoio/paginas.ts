@@ -15,6 +15,7 @@ export const paginasTipo = [
   '/robots/',
   '/escolher-robot/',
   '/perguntas-frequentes/',
+  '/comparar/?modelos=308v,310e-nera,320-nera',
   paginas.find((p) => /^\/robots\/.+/.test(p))!,
   '/produtos/',
   paginas.find((p) => /^\/produtos\/.+/.test(p))!,

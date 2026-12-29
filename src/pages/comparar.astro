@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u } from '../lib/url';
+import { produtosEmCampanha } from '../lib/campanhas';
+import { resolverPreco } from '../lib/preco';
+import Preco from '../components/Preco.astro';
+import NomeMarca from '../components/NomeMarca.astro';
+
+const emCampanha = await produtosEmCampanha();
+const robots = (await getCollection('robots')).sort((a, b) => a.data.areaMaxima - b.data.areaMaxima);
+type R = (typeof robots)[number];
+const chave = (r: R) => r.id.replace('automower-', '');
+const curto = (r: R) => r.data.nome.replace(/Automower®?\s*/i, '');
+const mil = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const instalacao = { fio: 'Com fio no perímetro', escolha: 'Com ou sem fio', 'sem-fio': 'Sem fio' };
+
+// melhor: 'max' ou 'min' diz que valor é o mais favorável; sem isso, a linha não leva destaque
+type Linha = { titulo: string; melhor?: 'max' | 'min'; texto: (r: R) => string | undefined; valor?: (r: R) => number | undefined; nota?: (r: R) => string | number | undefined };
+const grupos: { titulo: string; linhas: Linha[] }[] = [
+  { titulo: 'O jardim', linhas: [
+    { titulo: 'Área máxima', melhor: 'max', valor: (r) => r.data.areaSemFio ?? r.data.areaMaxima, texto: (r) => mil(r.data.areaSemFio ?? r.data.areaMaxima) + ' m²', nota: ({ data: d }) => d.areaSemFio ? `sem fio (com fio: ${mil(d.areaMaxima)} m²)` : d.areaIrregular && `${mil(d.areaIrregular)} m² em modo irregular` },
+    { titulo: 'Inclinação máxima', melhor: 'max', valor: (r) => r.data.decliveMaximo, texto: (r) => r.data.decliveMaximo + '%' },
+    { titulo: 'Instalação', texto: (r) => instalacao[r.data.delimitacao] },
+    { titulo: 'Ligação', texto: (r) => r.data.ligacao.join(', ') },
+    { titulo: 'O que o distingue', texto: (r) => r.data.vantagem },
+  ] },
+  { titulo: 'O corte', linhas: [
+    { titulo: 'Largura de corte', melhor: 'max', valor: (r) => r.data.larguraCorte, texto: (r) => r.data.larguraCorte && r.data.larguraCorte + ' cm' },
+    { titulo: 'Altura de corte', texto: (r) => r.data.alturaCorte },
+    { titulo: 'Tempo de corte por carga', melhor: 'max', valor: (r) => r.data.tempoCorte, texto: (r) => r.data.tempoCorte && r.data.tempoCorte + ' min' },
+    { titulo: 'Tempo de carregamento', melhor: 'min', valor: (r) => r.data.tempoCarga, texto: (r) => r.data.tempoCarga && r.data.tempoCarga + ' min' },
+    { titulo: 'Ruído', melhor: 'min', valor: (r) => r.data.ruido, texto: (r) => r.data.ruido && r.data.ruido + ' dB(A)' },
+  ] },
+];
+---
+<Base titulo="Comparar robots corta-relva" descricao="Compare 2 ou 3 robots corta-relva Husqvarna Automower® lado a lado: preço, área, inclinação, instalação, ligação, corte, bateria e ruído.">
+  <section class="hero claro cmp-topo">
+    <div class="wrap">
+      <p class="cmp-voltar"><a href={u('/robots/')}><span aria-hidden="true">←</span> Voltar aos robots</a></p>
+      <h1>Comparar robots</h1>
+      <p>Escolha 2 ou 3 modelos e veja-os lado a lado.</p>
+    </div>
+  </section>
+
+  <div class="wrap cmp" data-sem-anim>
+    <fieldset class="cmp-escolha">
+      <legend class="sr-only">Modelos a comparar (até 3)</legend>
+      {robots.map((r) => <label><input type="checkbox" name="modelo" value={chave(r)} /><span>{curto(r)}</span></label>)}
+    </fieldset>
+    <div class="cmp-vazio" id="cmp-vazio">
+      <p id="cmp-vazio-texto" aria-live="polite">Escolha pelo menos 2 modelos.</p>
+      <a class="botao" href={u('/robots/')}>Escolher na lista de robots</a>
+    </div>
+
+    <table class="cmp-tabela" id="cmp-tabela" role="table" aria-label="Comparação de robots">
+      <thead role="rowgroup">
+        <tr role="row" class="cmp-cabeca">
+          <td role="cell" class="cmp-canto"></td>
+          {robots.map((r) => <td role="cell" class="cmp-col" data-id={chave(r)}><button type="button" class="cmp-remover" data-remover={chave(r)}><span aria-hidden="true">×</span> Remover<span class="sr-only"> {r.data.nome}</span></button>{r.data.imagem && <img src={u(r.data.imagem)} alt="" loading="lazy" decoding="async" />}</td>)}
+        </tr>
+        <tr role="row" class="cmp-nomes">
+          <td role="cell" class="cmp-canto"></td>
+          {robots.map((r) => <th role="columnheader" scope="col" class="cmp-col" data-id={chave(r)}><a href={u(`/robots/${r.id}/`)}><small>Automower<sup class="reg">®</sup></small> <NomeMarca texto={curto(r)} /></a></th>)}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row" data-melhor="min" class="cmp-precos">
+          <th role="rowheader" scope="row">Preço</th>
+          {robots.map((r) => { const c = emCampanha.has('robots/' + r.id); return <td role="cell" class="cmp-col" data-id={chave(r)} data-v={resolverPreco(r.data, c).atual ?? ''}><Preco dados={r.data} emCampanha={c} /></td>; })}
+        </tr>
+      </tbody>
+      {grupos.map((g) => (
+        <tbody role="rowgroup">
+          <tr role="row" class="cmp-grupo"><th role="columnheader" colspan={robots.length + 1} scope="colgroup">{g.titulo}</th></tr>
+          {g.linhas.map((l) => (
+            <tr role="row" data-melhor={l.melhor}>
+              <th role="rowheader" scope="row">{l.titulo}</th>
+              {robots.map((r) => <td role="cell" class="cmp-col" data-id={chave(r)} data-v={l.valor?.(r) ?? ''}><span>{l.texto(r) || '–'}</span>{l.nota?.(r) && <small>{l.nota(r)}</small>}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+      <tbody role="rowgroup">
+        <tr role="row" class="cmp-acoes">
+          <td role="cell" class="cmp-canto"></td>
+          {robots.map((r) => <td role="cell" class="cmp-col" data-id={chave(r)}><a class="botao" href={u(`/orcamento/?modelo=${encodeURIComponent(r.data.nome)}`)}>Pedir orçamento<span class="sr-only"> para {r.data.nome}</span></a><a class="cmp-ficha" href={u(`/robots/${r.id}/`)}>Ver ficha<span class="sr-only"> de {r.data.nome}</span></a></td>)}
+        </tr>
+      </tbody>
+    </table>
+    <p class="cmp-nota" id="cmp-nota"><span class="cmp-marca" aria-hidden="true"></span>O valor mais favorável em cada linha. O preço é só do robot, sem instalação. Não sabe por onde começar? <a href={u('/escolher-robot/')}>Qual robot escolher?</a></p>
+  </div>
+
+  <script>
+    const MAXIMO = 3;
+    const caixas = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="modelo"]'));
+    const tabela = document.getElementById('cmp-tabela')!;
+    const linhas = Array.from(tabela.querySelectorAll<HTMLElement>('tr'));
+    const faixa = document.querySelector<HTMLElement>('.banner');
+    // pela ordem em que foram escolhidos
+    let escolhidos = (new URLSearchParams(location.search).get('modelos') ?? '').split(',').filter((v, i, l) => l.indexOf(v) === i && caixas.some((c) => c.value === v)).slice(0, MAXIMO);
+
+    const atualizar = () => {
+      const n = escolhidos.length;
+      caixas.forEach((c) => { c.checked = escolhidos.includes(c.value); c.disabled = n >= MAXIMO && !c.checked; });
+      const pronto = n >= 2;
+      tabela.hidden = !pronto;
+      document.getElementById('cmp-nota')!.hidden = !pronto;
+      const vazio = document.getElementById('cmp-vazio')!;
+      vazio.hidden = pronto;
+      document.getElementById('cmp-vazio-texto')!.textContent = n === 1
+        ? `Só tem o ${caixas.find((c) => c.checked)!.nextElementSibling!.textContent} escolhido. Junte mais um, aqui em cima ou na lista de robots.`
+        : 'Não há robots em comparação. Escolha 2 ou 3, aqui em cima ou na lista de robots.';
+      // a lista de robots mostra a mesma escolha, ao voltar
+      try { sessionStorage.setItem('comparar', escolhidos.join(',')); } catch { /* sem armazenamento: a lista começa vazia */ }
+      tabela.style.setProperty('--n', String(n));
+      tabela.querySelectorAll<HTMLTableCellElement>('.cmp-grupo th').forEach((t) => (t.colSpan = n + 1));
+      linhas.forEach((linha) => {
+        const celulas = Array.from(linha.querySelectorAll<HTMLElement>('.cmp-col'));
+        celulas.forEach((c) => c.classList.remove('ativa', 'melhor'));
+        const ativas = escolhidos.map((id) => celulas.find((c) => c.dataset.id === id)).filter((c): c is HTMLElement => !!c);
+        ativas.forEach((c) => { c.classList.add('ativa'); linha.append(c); });
+        if (!linha.dataset.melhor) return;
+        const valores = ativas.map((c) => (c.dataset.v ? Number(c.dataset.v) : NaN));
+        if (valores.some(Number.isNaN) || new Set(valores).size < 2) return; // iguais ou em falta: sem destaque
+        const alvo = linha.dataset.melhor === 'max' ? Math.max(...valores) : Math.min(...valores);
+        ativas.forEach((c, i) => c.classList.toggle('melhor', valores[i] === alvo));
+      });
+      history.replaceState(null, '', location.pathname + (n ? '?modelos=' + escolhidos.join(',') : ''));
+    };
+    caixas.forEach((c) => c.addEventListener('change', () => {
+      escolhidos = c.checked ? [...escolhidos, c.value].slice(0, MAXIMO) : escolhidos.filter((v) => v !== c.value);
+      atualizar();
+    }));
+    tabela.querySelectorAll<HTMLButtonElement>('[data-remover]').forEach((b) => b.addEventListener('click', () => {
+      escolhidos = escolhidos.filter((v) => v !== b.dataset.remover);
+      atualizar();
+      // o botão desapareceu: o foco passa para a escolha de modelos
+      caixas.find((c) => c.value === b.dataset.remover)?.focus({ preventScroll: true });
+      if (escolhidos.length < 2) window.scrollTo({ top: 0, behavior: 'instant' });
+    }));
+    const medir = () => tabela.style.setProperty('--topo', (faixa?.offsetHeight ?? 0) + 'px');
+    window.addEventListener('resize', medir);
+    medir();
+    atualizar();
+  </script>
+
+  <style>
+.cmp-topo { padding: 2.75rem 0; }
+.cmp-topo p { margin-bottom: 0; }
+.cmp-topo .cmp-voltar { margin: 0 0 .9rem; }
+.cmp-voltar a { display: inline-block; padding: .4rem 0; color: var(--verde); font-family: var(--f-sub); font-weight: 600; }
+.wrap.cmp { padding-top: 2rem; }
+.cmp-escolha { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; padding: 0; border: 0; }
+.cmp-escolha label { position: relative; cursor: pointer; }
+.cmp-escolha input { position: absolute; opacity: 0; pointer-events: none; }
+.cmp-escolha span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.05rem; color: var(--tinta); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; transition: background .2s, border-color .2s, color .2s; }
+.cmp-escolha input:checked + span { color: #fff; background: var(--verde); border-color: var(--verde); }
+.cmp-escolha input:checked + span { padding-right: .55rem; }
+.cmp-escolha input:checked + span::after { content: ''; width: 1.55rem; height: 1.55rem; margin-left: .6rem; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' stroke='%23163A2D' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+@media (hover: hover) { .cmp-escolha input:checked + span:hover::after { background-color: var(--banner-fundo); } }
+.cmp-escolha input:disabled + span { color: #6b736f; background: #f4f5f4; border-color: var(--linha); cursor: not-allowed; }
+.cmp-escolha input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
+.cmp-vazio p { margin: 0; max-width: none; }
+.cmp-vazio { display: grid; justify-items: center; gap: 1.1rem; padding: 3rem 1.5rem; color: var(--cinza); text-align: center; border: 2px dashed var(--linha); border-radius: 14px; }
+.cmp [hidden] { display: none; }
+
+.cmp-tabela { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+:global(.js) .cmp-col:not(.ativa) { display: none; }
+.cmp-canto, .cmp-tabela tbody th[scope="row"] { width: 13rem; }
+.cmp-tabela td, .cmp-tabela th { padding: .85rem 1rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--linha); }
+.cmp-tabela tbody th[scope="row"] { padding-left: 0; color: var(--cinza); font-family: var(--f-sub); font-weight: 600; font-size: .9063rem; }
+.cmp-tabela tbody td { font-weight: 500; }
+.cmp-tabela td > small { display: block; color: var(--cinza); font-size: .8125rem; line-height: 1.35; }
+.cmp-cabeca td { padding-bottom: .25rem; border: 0; }
+.cmp-cabeca img { display: block; width: 100%; max-width: 13rem; aspect-ratio: 4 / 3; object-fit: contain; }
+.cmp-remover { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; margin-bottom: .5rem; padding: 0 .9rem 0 .7rem; color: var(--cinza); font-family: var(--f-sub); font-weight: 600; font-size: .875rem; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; cursor: pointer; transition: color .2s, border-color .2s; }
+.cmp-remover span:first-child { font-size: 1.25rem; line-height: 1; }
+.cmp-remover:hover { color: var(--vermelho); border-color: var(--vermelho); }
+.cmp-nomes td, .cmp-nomes th { position: sticky; top: var(--topo, 0px); z-index: 2; background: #fff; border-bottom: 2px solid var(--verde); }
+.cmp-nomes a { color: var(--tinta); font-family: var(--f-titulo); font-weight: 700; font-size: 1.125rem; line-height: 1.3; text-decoration: none; }
+.cmp-nomes a:hover { color: var(--verde); text-decoration: underline; }
+.cmp-nomes small { display: block; color: var(--cinza); font-weight: 500; font-size: .75rem; }
+.cmp-precos :global(.preco) { margin: 0; }
+.cmp-grupo th { padding: 1.9rem 0 .6rem !important; color: var(--verde); font-family: var(--f-titulo); font-weight: 700; font-size: 1.0625rem; }
+.cmp-col.melhor { background: #e6f3ec; }
+.cmp-col.melhor > span { font-weight: 700; color: var(--verde); }
+.cmp-acoes td { padding-top: 1.4rem; border: 0; vertical-align: top; }
+.cmp-acoes .botao { padding: .65rem 1.2rem; font-size: .9375rem; }
+.cmp-ficha { display: block; width: fit-content; margin-top: .4rem; padding: .5rem 0; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; }
+.cmp-nota { max-width: none; margin: 1.5rem 0 0; color: var(--cinza); font-size: .875rem; }
+.cmp-nota a { color: var(--verde); font-weight: 600; }
+.cmp-marca { display: inline-block; width: 1rem; height: 1rem; margin-right: .45rem; vertical-align: -.15em; background: #e6f3ec; border: 1px solid #a9cdb9; border-radius: 4px; }
+
+/* telemóvel: o nome da linha passa para cima dos valores, para caberem 2 ou 3 colunas */
+@media (max-width: 699px) {
+  .cmp-topo { padding: 1.75rem 0; }
+  .wrap.cmp { padding-top: 1.25rem; }
+  .cmp-escolha { gap: .4rem; }
+  .cmp-escolha span { padding: 0 .85rem; font-size: .875rem; }
+  :global(.js) .cmp-tabela { display: block; }
+  :global(.js) .cmp-tabela thead, :global(.js) .cmp-tabela tbody { display: contents; }
+  :global(.js) .cmp-tabela tr { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+  :global(.js) .cmp-canto { display: none; }
+  .cmp-tabela tr:not(.cmp-grupo) > th[scope="row"] { grid-column: 1 / -1; width: auto; padding: .8rem 0 0; font-size: .8125rem; border: 0; }
+  .cmp-tabela td, .cmp-tabela th { padding: .35rem .6rem .8rem; font-size: .9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .cmp-col.melhor { background: none; }
+  .cmp-col.melhor :global(.preco > span:first-child) { width: fit-content; }
+  .cmp-col.melhor > span, .cmp-col.melhor :global(.preco > span:first-child) { padding: .1rem .45rem; margin-left: -.45rem; background: #e6f3ec; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .cmp-nomes { position: sticky; top: var(--topo, 0px); z-index: 3; background: #fff; }
+  .cmp-nomes th { position: static; padding: .6rem; }
+  .cmp-nomes a { font-size: 1rem; }
+  .cmp-grupo th { grid-column: 1 / -1; padding: 1.6rem 0 .2rem !important; border: 0; }
+  .cmp-precos :global(.preco) { font-size: 1.0625rem; }
+  .cmp-acoes .botao { display: block; padding: .65rem .5rem; font-size: .875rem; text-align: center; }
+}
+  </style>
+</Base>

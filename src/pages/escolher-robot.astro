@@ -81,6 +81,7 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
             );
           })}
         </ul>
+        <p class="aj-comparar" id="aj-comparar" hidden><a href={u('/comparar/')}>Comparar estes modelos</a></p>
         <p id="aj-visita" hidden><a class="botao" data-orcamento href={u('/orcamento/')}>Pedir visita e orçamento</a></p>
         <p class="aj-rodape" id="aj-rodape" hidden>Sugestão indicativa, com 20% de folga na área. O valor é só do robot, sem instalação. Confirmamos tudo na visita ao local. <a href={u('/robots/')}>Ver todos os robots</a> · <a href={u('/perguntas-frequentes/')}>Perguntas frequentes</a></p>
       </section>
@@ -195,6 +196,11 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
       aviso.hidden = avisos.length === 0;
       el('aj-visita').hidden = r?.estado !== 'visita';
       el('aj-rodape').hidden = n === 0;
+      el('aj-comparar').hidden = n < 2;
+      if (r && n >= 2) {
+        const ligacao = el('aj-comparar').querySelector('a')!;
+        ligacao.href = ligacao.href.split('?')[0] + '?modelos=' + r.sugestoes.map((s) => s.id.replace('automower-', '')).join(',');
+      }
 
       // O pedido de orçamento já leva o que foi respondido aqui
       document.querySelectorAll<HTMLAnchorElement>('[data-orcamento]').forEach((a) => {
@@ -284,6 +290,8 @@ const instalacao = { fio: 'Instala-se com fio no perímetro.', escolha: 'Com ou 
 .aj-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin: .6rem 0 0; }
 .aj-botoes .botao { padding: .5rem 1.1rem; font-size: .9375rem; }
 .aj-botoes a:not(.botao) { padding: .5rem 0; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; }
+.aj-comparar a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.2rem; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; text-decoration: none; border: 1.5px solid var(--verde); border-radius: 4px; }
+.aj-comparar a:hover { color: #fff; background: var(--verde); }
 .aj-rodape { color: var(--cinza); font-size: .8438rem; line-height: 1.55; }
 .aj-rodape a { color: var(--verde); font-weight: 600; }
 @media (max-width: 639px) {

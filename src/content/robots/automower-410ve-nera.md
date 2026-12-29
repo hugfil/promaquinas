@@ -5,10 +5,16 @@ resumo: "Para jardins até 1500 m², sem fios, com inteligência artificial, Edg
 imagem: "/imagens/automower-410ve-nera-000.jpg"
 galeria: ["/imagens/automower-410ve-nera-000.jpg", "/imagens/automower-410ve-nera-001.jpg", "/imagens/automower-410ve-nera-002.jpg", "/imagens/automower-410ve-nera-003.jpg", "/imagens/automower-410ve-nera-004.jpg", "/imagens/automower-410ve-nera-005.jpg", "/imagens/automower-410ve-nera-006.jpg", "/imagens/automower-410ve-nera-007.jpg", "/imagens/automower-410ve-nera-008.jpg"]
 areaMaxima: 1500
+areaIrregular: 1000
 decliveMaximo: 30
 ligacao: ["Bluetooth", "Wi-Fi", "Rede móvel"]
 delimitacao: "sem-fio"
 vantagem: "Evita obstáculos, corta junto às margens e trabalha de noite."
+larguraCorte: 22
+alturaCorte: "20 a 55 mm"
+tempoCorte: 110
+tempoCarga: 110
+ruido: 60
 preco: 3191.97
 destaque: false
 ordem: 9

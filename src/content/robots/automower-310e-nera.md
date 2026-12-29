@@ -9,6 +9,11 @@ decliveMaximo: 35
 ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "escolha"
 vantagem: "Corta junto às margens (EdgeCut) e orienta-se por GPS."
+larguraCorte: 22
+alturaCorte: "20 a 55 mm"
+tempoCorte: 70
+tempoCarga: 60
+ruido: 60
 preco: 2625.47
 precoCampanha: 1799.00
 destaque: true

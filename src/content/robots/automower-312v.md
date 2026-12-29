@@ -5,10 +5,16 @@ resumo: "Para jardins até 1200 m², sem fios, com navegação por satélite e v
 imagem: "/imagens/automower-312v-000.jpg"
 galeria: ["/imagens/automower-312v-000.jpg", "/imagens/automower-312v-001.jpg", "/imagens/automower-312v-002.jpg", "/imagens/automower-312v-003.jpg", "https://youtu.be/xmQz0Ua0Zgg | Guia de instalação de limites virtuais"]
 areaMaxima: 1200
+areaIrregular: 800
 decliveMaximo: 40
 ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "sem-fio"
 vantagem: "Tem câmara com IA que evita obstáculos."
+larguraCorte: 22
+alturaCorte: "20 a 50 mm"
+tempoCorte: 100
+tempoCarga: 100
+ruido: 63
 preco: 2058.97
 destaque: true
 ordem: 6

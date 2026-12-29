@@ -4,10 +4,16 @@ marca: "Husqvarna"
 gama: "Automower® Aspire™"
 resumo: "Corta-relva sem fios com navegação por satélite e IA para jardins até 600 m²"
 areaMaxima: 600
+areaIrregular: 400
 decliveMaximo: 40
 ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "sem-fio"
 vantagem: "Tem câmara que deteta e evita obstáculos."
+larguraCorte: 22
+alturaCorte: "20 a 50 mm"
+tempoCorte: 100
+tempoCarga: 200
+ruido: 63
 preco: 1234.97
 precoCampanha: 1099.01
 imagem: "/imagens/automower-aspire-r6v-000.jpg"
