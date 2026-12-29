@@ -11,7 +11,7 @@ ordem: 4
 destaques:
   - "70,6 cm³ | Cilindrada"
   - "4,3 kW | Potência"
-  - "29,3 m/s | Velocidade da corrente à potência máx."
+  - "22 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Maior capacidade de corte"
   - texto: "Excelente capacidade de refrigeração para o motor ter uma maior longevidade"

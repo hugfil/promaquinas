@@ -11,7 +11,7 @@ ordem: 67
 destaques:
   - "50,1 cm³ | Cilindrada"
   - "3,0 kW | Potência"
-  - "26,1 m/s | Velocidade da corrente à potência máx."
+  - "19,6 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Excelente capacidade de refrigeração para o motor ter uma maior longevidade"
   - texto: "Visão de abate para durar uma vida"

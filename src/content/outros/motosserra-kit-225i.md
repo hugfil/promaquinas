@@ -60,7 +60,7 @@ A adição de óleo de corrente é facilitada pela tampa do depósito rebatível
 
 ## Especificações técnicas
 
-- **Velocidade da corrente à potência máxima**: 12 m/s
+- **Velocidade da corrente à potência máxima**: 11,8 m/s
 - **Voltagem da bateria**: 36 V
 - **Tipo de bateria**: Iões de Lítio
 

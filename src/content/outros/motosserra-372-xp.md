@@ -12,7 +12,7 @@ ordem: 63
 destaques:
   - "70,7 cm³ | Cilindrada"
   - "4,1 kW | Potência"
-  - "30,2 m/s | Velocidade da corrente à potência máx."
+  - "22,7 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Injeção por ar"
   - texto: "Motor X-TORQ® potente e eficiente"
@@ -34,7 +34,7 @@ Uma **motosserra profissional de pega traseira**, a 372 XP® da Husqvarna é uma
 
 É esta **combinação notável de desempenho e conveniência** que faz com que a 372XP se destaque de seus rivais, fornecendo potência que excede em muito as capacidades de serras comparáveis equipadas com um motor convencional de dois tempos. A alta capacidade do tanque de combustível (0,77 litros), por sua vez, dá bastante tempo de funcionamento, de modo a limitar a quantidade de esforço despendido no reabastecimento.
 
-A Husqvarna 372 XP® é uma motosserra versátil, que é vendida com uma lâmina guia de 45m (18”) e uma corrente de 3/8”. É compatível com guias laminadas de 41 a 71cm (16”-28”), o que torna fácil customizar a motosserra de acordo com trabalho que se tem pela frente. Com uma velocidade máxima de corrente impressionante de 22.7m/s, a 372XP apresenta uma bomba ajustável de óleo (o que lhe permite regular a lubrificação da corrente de acordo com a situação) e um fácil acesso ao tensor de corrente montado na lateral, garantindo assim um excelente desempenho em todas as situações. Um eficaz travão de corrente ativado por inércia, por outro lado, fornece proteção vital contra ressaltos perigosos.
+A Husqvarna 372 XP® é uma motosserra versátil, que é vendida com uma lâmina guia de 45 cm (18”) e uma corrente de 3/8”. É compatível com guias laminadas de 41 a 71cm (16”-28”), o que torna fácil customizar a motosserra de acordo com trabalho que se tem pela frente. Com uma velocidade máxima de corrente impressionante de 22.7m/s, a 372XP apresenta uma bomba ajustável de óleo (o que lhe permite regular a lubrificação da corrente de acordo com a situação) e um fácil acesso ao tensor de corrente montado na lateral, garantindo assim um excelente desempenho em todas as situações. Um eficaz travão de corrente ativado por inércia, por outro lado, fornece proteção vital contra ressaltos perigosos.
 
 Os engenheiros da Husqvarna equiparam a 372 XP® com alguns recursos úteis destinados a tornar o trabalho de corte num desafio um pouco mais fácil. Mais notavelmente, temos a combinação do sistema anti-vibração LowVib® (que trabalha para aumentar o conforto do utilizador e evitar o cansaço durante longos períodos de operação) e um identificador de frente em ângulo ergonomicamente projetado que garante uma fixação segura e controlo excecional. Um filtro de ar de engate rápido e um sistema de limpeza de ar centrífugo, além disso, facilitam a manutenção de rotina e reduzem a necessidade de manutenção, enquanto o cárter de magnésio e a cambota forjada de 3 peças aumenta a durabilidade de grande proteção contra o desgaste, colisões e arranhões incorridos durante o uso no dia-a-dia.
 
@@ -78,7 +78,7 @@ A 372XP da Husqvarna é, portanto, uma companheira constante, mesmo durante o tr
 
 - **Corrente**:                                     3/8″
 - **Comprimento recomendado da lâmina min-max**:    38-70 cm
-- **Velocidade da corrente à potência máx.**:	    21.4 m/s
+- **Velocidade da corrente à potência máx.**:	    22,7 m/s
 
 ### Dados de emissões, vibrações e ruído
 

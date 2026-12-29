@@ -12,7 +12,7 @@ ordem: 81
 destaques:
   - "27 cm³ | Cilindrada"
   - "1 kW | Potência"
-  - "24,1 m/s | Velocidade da corrente à potência máx."
+  - "18,1 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Ponto de fixação"
   - texto: "Interruptor de paragem com retorno automático"

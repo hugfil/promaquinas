@@ -11,7 +11,7 @@ ordem: 69
 destaques:
   - "59,8 cm³ | Cilindrada"
   - "3,5 kW | Potência"
-  - "28,3 m/s | Velocidade da corrente à potência máx."
+  - "21,4 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Motor X-TORQ® potente e eficiente"
   - texto: "AutoTune 3.0 60cc Mark II"

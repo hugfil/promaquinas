@@ -11,7 +11,7 @@ ordem: 62
 destaques:
   - "70,7 cm³ | Cilindrada"
   - "3,6 kW | Potência"
-  - "30,2 m/s | Velocidade da corrente à potência máx."
+  - "22,7 m/s | Velocidade da corrente à potência máx."
 caracteristicas:
   - texto: "Injeção por ar"
   - texto: "Motor X-TORQ® potente e eficiente"
