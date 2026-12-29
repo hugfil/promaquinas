@@ -19,6 +19,13 @@ const robots = defineCollection({
     delimitacao: z.enum(['fio', 'escolha', 'sem-fio']).default('sem-fio'), // só com fio no perímetro, com ou sem fio, ou só sem fio
     areaSemFio: z.number().optional(), // m², só se a instalação sem fio cobrir mais do que areaMaxima (ex.: 320 NERA)
     vantagem: z.string().optional(), // frase curta sobre o que distingue o modelo
+    // Usados no comparador (/comparar/), iguais aos das "Especificações técnicas" da ficha:
+    areaIrregular: z.number().optional(), // m² em modo irregular, se a ficha o indicar
+    larguraCorte: z.number().optional(), // cm
+    alturaCorte: z.string().optional(), // ex.: "20 a 50 mm"
+    tempoCorte: z.number().optional(), // minutos por carga
+    tempoCarga: z.number().optional(), // minutos
+    ruido: z.number().optional(), // dB(A)
     preco: z.union([z.number(), z.string()]).optional(), // opcional, ex.: 1234.97. Sem este campo, o preço não aparece.
     precoDesde: z.boolean().default(false), // true = mostra "desde 1.234,97€"
     precoCampanha: z.union([z.number(), z.string()]).optional(), // preço em campanha (vermelho, com "antes" riscado); só aparece enquanto o produto estiver numa campanha ativa

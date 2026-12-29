@@ -34,6 +34,7 @@ const temFiltros = robots.length > 1;
       <p class="convite-duvidas">Dúvidas sobre instalação, manutenção ou garantia? Veja as <a href={u('/perguntas-frequentes/')}>perguntas frequentes</a>.</p>
     </div>
     <h2>Modelos</h2>
+    <p class="comparar-dica">Indeciso entre modelos? Toque em <b>Comparar</b> em 2 ou 3 e veja-os lado a lado.</p>
     {temFiltros && (
       <div class="filtros-barra">
         <button type="button" class="filtros-abrir" id="filtros-abrir" aria-expanded="false" aria-controls="filtros-grupos">
@@ -113,10 +114,16 @@ const temFiltros = robots.length > 1;
             <p>{r.data.resumo}</p>
             <p class="etiqueta">Até {r.data.areaMaxima} m², declive até {r.data.decliveMaximo}%</p>
             <Preco dados={r.data} emCampanha={emCampanha.has('robots/' + r.id)} />
+            <label class="comparar-caixa"><input type="checkbox" name="comparar" value={r.id} /><span>Comparar<span class="sr-only"> {r.data.nome}</span></span></label>
           </div>
         </li>
       ))}
     </ul>
+    <div class="comparar-barra" id="comparar-barra" role="region" aria-label="Comparar robots" hidden>
+      <p id="comparar-texto" aria-live="polite"></p>
+      <button type="button" id="comparar-limpar">Limpar</button>
+      <a id="comparar-ir" href={u('/comparar/')}>Comparar</a>
+    </div>
     <p id="sem-resultados" hidden>Não há robots com esta seleção. <a href={u('/robots/')}>Ver todos os robots</a></p>
   </div>
   <script>
@@ -259,5 +266,32 @@ const temFiltros = robots.length > 1;
     });
     aplicar(false);
     animarCartoes();
+  </script>
+  <script>
+    // Comparar: até 3 robots marcados nos cartões; a barra no fundo do ecrã leva-os para /comparar/
+    const caixas = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="comparar"]'));
+    const barra = document.getElementById('comparar-barra')!;
+    const ir = document.getElementById('comparar-ir') as HTMLAnchorElement;
+    const base = ir.href;
+    const guardar = () => { try { sessionStorage.setItem('comparar', caixas.filter((c) => c.checked).map((c) => c.value.replace('automower-', '')).join(',')); } catch { /* sem armazenamento */ } };
+    const atualizar = () => {
+      const marcados = caixas.filter((c) => c.checked);
+      const n = marcados.length;
+      caixas.forEach((c) => (c.disabled = n >= 3 && !c.checked));
+      barra.hidden = n === 0;
+      document.body.classList.toggle('com-comparar', n > 0);
+      document.getElementById('comparar-texto')!.textContent = n === 1 ? '1 robot escolhido. Escolha mais 1 ou 2.' : n + ' robots escolhidos';
+      ir.toggleAttribute('aria-disabled', n < 2);
+      if (n >= 2) ir.href = base + '?modelos=' + marcados.map((c) => c.value.replace('automower-', '')).join(','); else ir.removeAttribute('href');
+    };
+    caixas.forEach((c) => c.addEventListener('change', () => { guardar(); atualizar(); }));
+    document.getElementById('comparar-limpar')!.addEventListener('click', () => { caixas.forEach((c) => (c.checked = false)); guardar(); atualizar(); });
+    // Ao abrir ou voltar à lista, mostra a mesma escolha que está no comparador
+    window.addEventListener('pageshow', () => {
+      let escolha: string[] = [];
+      try { escolha = (sessionStorage.getItem('comparar') ?? '').split(','); } catch { /* sem armazenamento */ }
+      caixas.forEach((c) => (c.checked = escolha.includes(c.value.replace('automower-', ''))));
+      atualizar();
+    });
   </script>
 </Base>

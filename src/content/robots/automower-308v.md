@@ -5,10 +5,16 @@ resumo: "Para jardins até 800 m², sem fios, com navegação por satélite e vi
 imagem: "/imagens/automower-308v-000.jpg"
 galeria: ["/imagens/automower-308v-000.jpg", "/imagens/automower-308v-001.jpg", "/imagens/automower-308v-002.jpg", "/imagens/automower-308v-003.jpg", "/imagens/automower-308v-004.jpg", "/imagens/automower-308v-005.jpg", "/imagens/automower-308v-006.jpg", "/imagens/automower-308v-007.jpg", "https://youtu.be/xmQz0Ua0Zgg | Guia de instalação de limites virtuais"]
 areaMaxima: 800
+areaIrregular: 500
 decliveMaximo: 40
 ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "sem-fio"
 vantagem: "Tem câmara com IA que evita obstáculos."
+larguraCorte: 22
+alturaCorte: "20 a 50 mm"
+tempoCorte: 100
+tempoCarga: 100
+ruido: 63
 preco: 1646.97
 destaque: true
 ordem: 8

@@ -10,6 +10,11 @@ ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "escolha"
 areaSemFio: 3300
 vantagem: "Preparado para terrenos irregulares."
+larguraCorte: 24
+alturaCorte: "20 a 60 mm"
+tempoCorte: 135
+tempoCarga: 75
+ruido: 58
 preco: 3449.47
 precoCampanha: 2399.00
 destaque: true

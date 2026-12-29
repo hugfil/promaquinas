@@ -8,6 +8,11 @@ decliveMaximo: 25
 ligacao: ["Bluetooth", "Wi-Fi"]
 delimitacao: "fio"
 vantagem: "Ajusta-se e programa-se pelo telemóvel."
+larguraCorte: 16
+alturaCorte: "20 a 45 mm"
+tempoCorte: 70
+tempoCarga: 75
+ruido: 59
 preco: 874.47
 precoCampanha: 649
 imagem: "/imagens/automower-aspire-r4-000.jpg"

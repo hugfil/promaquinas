@@ -5,10 +5,16 @@ resumo: "Gama profissional para grandes superfícies, sem fios e com grande auto
 imagem: "/imagens/automower-450v-nera-000.jpg"
 galeria: ["/imagens/automower-450v-nera-000.jpg", "/imagens/automower-450v-nera-001.jpg", "/imagens/automower-450v-nera-002.jpg", "/imagens/automower-450v-nera-003.jpg", "/imagens/automower-450v-nera-004.jpg", "/imagens/automower-450v-nera-005.jpg"]
 areaMaxima: 7500
+areaIrregular: 5000
 decliveMaximo: 50
 ligacao: ["Bluetooth", "Wi-Fi", "Rede móvel"]
 delimitacao: "sem-fio"
 vantagem: "Gama profissional, com grande autonomia."
+larguraCorte: 24
+alturaCorte: "20 a 60 mm"
+tempoCorte: 160
+tempoCarga: 55
+ruido: 58
 preco: 5457.97
 destaque: true
 ordem: 5
