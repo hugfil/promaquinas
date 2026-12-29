@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { u } from '../../lib/url';
+import Voltar from '../../components/Voltar.astro';
 import Galeria from '../../components/Galeria.astro';
 import EmCampanha from '../../components/EmCampanha.astro';
 import Preco from '../../components/Preco.astro';
@@ -24,7 +25,7 @@ const emCampanha = (await produtosEmCampanha()).has('robots/' + robot.id);
 ---
 <Base titulo={`${d.nome}, robot corta-relva ${d.marca}`} descricao={descricao} imagem={d.imagem}>
   <div class="wrap">
-    <p><a href={u('/robots/')}>Voltar aos robots</a></p>
+    <p><Voltar para="/robots/">Voltar aos robots</Voltar></p>
     {emCampanha && <p class="pill-ficha"><EmCampanha /></p>}
     <h1><NomeMarca texto={d.nome} /></h1>
     <p>{d.resumo}</p>

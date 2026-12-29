@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Voltar from '../components/Voltar.astro';
 import { getCollection } from 'astro:content';
 import { u } from '../lib/url';
 import { produtosEmCampanha } from '../lib/campanhas';
@@ -43,7 +44,7 @@ const grupos: { titulo: string; linhas: Linha[] }[] = [
         <h1>Comparar robots</h1>
         <p>Escolha 2 ou 3 modelos e veja-os lado a lado.</p>
       </div>
-      <a class="cmp-voltar" href={u('/robots/')}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>Voltar aos robots</a>
+      <Voltar para="/robots/">Voltar aos robots</Voltar>
     </div>
   </section>
 
@@ -153,9 +154,6 @@ const grupos: { titulo: string; linhas: Linha[] }[] = [
 .cmp-topo { padding: 2.75rem 0; }
 .cmp-topo p { margin-bottom: 0; }
 .cmp-topo .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2rem; }
-.cmp-voltar { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 1.2rem 0 1rem; color: var(--verde); font-family: var(--f-sub); font-weight: 600; font-size: .9375rem; text-decoration: none; background: #fff; border: 1.5px solid #c9d1cc; border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
-.cmp-voltar svg { flex: none; transition: transform .2s ease-out; }
-@media (hover: hover) { .cmp-voltar:hover { color: #fff; background: var(--verde); border-color: var(--verde); } .cmp-voltar:hover svg { transform: translateX(-3px); } }
 .wrap.cmp { padding-top: 2rem; }
 .cmp-escolha { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
 .cmp-escolha label { position: relative; cursor: pointer; }
