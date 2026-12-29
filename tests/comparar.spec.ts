@@ -57,11 +57,41 @@ test.describe('comparador', () => {
     await expect(page.locator('#comparar-barra')).toBeHidden();
   });
 
+  test('com 3 modelos, os botões cabem numa linha e não se sobrepõem, mesmo em telemóveis pequenos', async ({ page }) => {
+    for (const width of [320, 360, 390, 700, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/comparar/?modelos=aspire-r6v,410ve-nera,450v-nera');
+      const caixas = await page.locator('.cmp-col.ativa .cmp-remover').evaluateAll((l) => l.map((b) => {
+        const { left, right, height } = b.getBoundingClientRect();
+        return { left, right, height, linhas: new Set([...b.childNodes].filter((n) => n.nodeType === 3 && n.textContent!.trim()).flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].map((c) => Math.round(c.top)); })).size };
+      }));
+      expect(caixas).toHaveLength(3);
+      for (const [i, c] of caixas.entries()) {
+        expect.soft(c.linhas, `${width}px, botão ${i + 1}: uma linha`).toBe(1);
+        expect.soft(c.right, `${width}px, botão ${i + 1}: não toca no seguinte`).toBeLessThan(caixas[i + 1]?.left ?? width);
+      }
+      // os preços também cabem numa linha, com o € ao lado
+      const precos = await page.locator('.cmp-precos .cmp-col.ativa .preco > span:first-child').evaluateAll((l) => l.map((e) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        const coluna = e.closest('td')!.getBoundingClientRect();
+        return { linhas: new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size, cabe: r.getBoundingClientRect().right <= coluna.right + 1 };
+      }));
+      expect.soft(precos, `${width}px: preços`).toEqual([1, 2, 3].map(() => ({ linhas: 1, cabe: true })));
+    }
+  });
+
   test('valores iguais não levam destaque', async ({ page }) => {
     await page.goto('/comparar/?modelos=308v,312v');
     const ruido = page.locator('tr', { has: page.getByText('Ruído', { exact: true }) });
     await expect(ruido.locator('.cmp-col.ativa')).toHaveCount(2);
     await expect(ruido.locator('.melhor')).toHaveCount(0);
+  });
+
+  test('altura de corte: destaca o intervalo maior', async ({ page }) => {
+    await page.goto('/comparar/?modelos=305e-nera,312v,450v-nera');
+    const altura = page.locator('tr', { has: page.getByText('Altura de corte', { exact: true }) });
+    await expect(altura.locator('.melhor')).toHaveText('20 a 60 mm');
   });
 
   test('modelos que já não existem no endereço são ignorados', async ({ page }) => {
