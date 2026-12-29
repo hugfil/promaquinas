@@ -93,6 +93,24 @@ test.describe('perguntas frequentes', () => {
     });
   }
 
+  test('o tema aceso acompanha a pergunta aberta, mesmo sem a página se mexer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/perguntas-frequentes/');
+    const aceso = page.locator('.pf-temas a[aria-current]');
+    await page.locator('#manutencao summary').click();
+    await page.waitForTimeout(600);
+    await expect(aceso).toHaveAttribute('href', '#manter');
+    // a pergunta de cima, de outro tema, também está à vista
+    await page.locator('#noite summary').evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().top - 300, behavior: 'instant' }));
+    await page.waitForTimeout(200);
+    await page.locator('#noite summary').click();
+    await page.waitForTimeout(600);
+    await expect(aceso).toHaveAttribute('href', '#dia-a-dia');
+    await page.locator('#manutencao summary').click();
+    await page.waitForTimeout(600);
+    await expect(aceso).toHaveAttribute('href', '#manter');
+  });
+
   test('uma ligação direta abre a pergunta certa', async ({ page }) => {
     await page.goto('/perguntas-frequentes/#inverno');
     await expect(page.locator('#inverno .pf-resposta')).toBeVisible();
