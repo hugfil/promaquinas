@@ -40,11 +40,9 @@ const grupos: { titulo: string; linhas: Linha[] }[] = [
 <Base titulo="Comparar robots corta-relva" descricao="Compare 2 ou 3 robots corta-relva Husqvarna Automower® lado a lado: preço, área, inclinação, instalação, ligação, corte, bateria e ruído.">
   <section class="hero claro cmp-topo">
     <div class="wrap">
-      <div>
-        <h1>Comparar robots</h1>
-        <p>Escolha 2 ou 3 modelos e veja-os lado a lado.</p>
-      </div>
       <Voltar para="/robots/">Voltar aos robots</Voltar>
+      <h1>Comparar robots</h1>
+      <p>Escolha 2 ou 3 modelos e veja-os lado a lado.</p>
     </div>
   </section>
 
@@ -151,9 +149,9 @@ const grupos: { titulo: string; linhas: Linha[] }[] = [
   </script>
 
   <style>
-.cmp-topo { padding: 2.75rem 0; }
+.cmp-topo { padding: 1.75rem 0 2.25rem; }
 .cmp-topo p { margin-bottom: 0; }
-.cmp-topo .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2rem; }
+.cmp-topo h1 { margin-top: 1.1rem; }
 .wrap.cmp { padding-top: 2rem; }
 .cmp-escolha { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
 .cmp-escolha label { position: relative; cursor: pointer; }
