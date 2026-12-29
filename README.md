@@ -52,6 +52,7 @@ Correm todos no computador, para não gastar minutos do GitHub Actions.
 ## Dia a dia
 - Novo robot: copiar uma ficha existente em `src/content/robots/` e editar. Campos principais: `nome`, `gama` (ex.: "Jardins pequenos", "Jardins médios", "Jardins grandes", "Grandes superfícies"), `resumo`, `areaMaxima` (m²), `decliveMaximo` (%), `ligacao` (lista), `preco`, `precoCampanha`, `imagem`, `galeria`, `destaque` e `ordem`. A marca é Husqvarna por defeito.
 - Ajudante "Qual robot escolher?" (`/escolher-robot/`): os robots novos entram sozinhos. Na ficha, indicar `delimitacao` ("fio" = só com fio no perímetro, "escolha" = com ou sem fio, "sem-fio"), `vantagem` (frase curta) e, só se a instalação sem fio cobrir mais área, `areaSemFio`. "Rede móvel" em `ligacao` indica que o robot não depende do Wi-Fi. As regras (folga de 20%, limites de declive) estão em `src/lib/ajudante.ts`.
+- Perguntas frequentes (`/perguntas-frequentes/`): os textos estão no início de `src/pages/perguntas-frequentes.astro`. Cada pergunta tem um `id`, que serve de ligação direta (ex.: `/perguntas-frequentes/#inverno`). Não indicar modelos concretos, porque mudam depressa.
 - Remover um robot: apagar a ficha, as suas imagens e vídeos (se mais nenhuma ficha os usar) e referências em campanhas (`produtos`). Se o endereço antigo estava indexado, acrescentar um redirecionamento em `astro.config.mjs`:
       redirects: {
         '/robots/nome-antigo': '/robots/nome-novo/',

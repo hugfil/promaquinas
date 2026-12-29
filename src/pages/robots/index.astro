@@ -28,10 +28,11 @@ const temFiltros = robots.length > 1;
     </div>
   </section>
   <div class="wrap" data-sem-anim>
-    <a class="convite-ajudante" href={u('/escolher-robot/')}>
-      <span><b>Não sabe qual robot escolher?</b> Responda a 4 perguntas sobre o seu jardim.</span>
-      <strong>Ajudar-me a escolher</strong>
-    </a>
+    <div class="convite-ajudante">
+      <p><b>Não sabe qual robot escolher?</b> Responda a 4 perguntas sobre o seu jardim.</p>
+      <a class="convite-botao" href={u('/escolher-robot/')}>Ajudar-me a escolher</a>
+      <p class="convite-duvidas">Dúvidas sobre instalação, manutenção ou garantia? Veja as <a href={u('/perguntas-frequentes/')}>perguntas frequentes</a>.</p>
+    </div>
     <h2>Modelos</h2>
     {temFiltros && (
       <div class="filtros-barra">

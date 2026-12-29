@@ -1,0 +1,301 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+import { contactos } from '../lib/empresa';
+
+const POLITICA_GARANTIA = 'https://www.husqvarna.com/pt/suporte/politica-de-garantia-da-husqvarna/';
+
+// Para acrescentar uma pergunta: id (vai no endereço, ex.: /perguntas-frequentes/#inverno), icone (ver ICONES),
+// pergunta e parágrafos da resposta (aceitam HTML).
+// Não indicar modelos concretos: mudam depressa e as respostas ficariam desatualizadas.
+const temas = [
+  {
+    id: 'escolher', titulo: 'Antes de escolher', icone: 'lupa',
+    perguntas: [
+      { id: 'fio', icone: 'fio', pergunta: 'É preciso instalar um fio à volta do relvado?', resposta: [
+        'Nem sempre. Há modelos que trabalham sem fio, com limites virtuais criados na aplicação, modelos que usam fio e outros que permitem escolher. Ajudamos a perceber o que serve melhor ao seu jardim.',
+      ] },
+      { id: 'wifi', icone: 'wifi', pergunta: 'E se o Wi-Fi não chegar a todo o jardim?', resposta: [
+        'Há solução: reforçar o Wi-Fi, juntar um módulo de rede móvel ou escolher um modelo que já traga rede móvel incluída. Pode sempre optar por um modelo com a instalação de fio delimitador.',
+      ] },
+      { id: 'instalacao', icone: 'chave', pergunta: 'Tratam da instalação?', resposta: [
+        `Sim. Visitamos o local, vemos o terreno e o melhor sítio para a estação de carga, e deixamos o robot a funcionar. O valor é indicado no <a href="${u('/orcamento/')}">orçamento</a>.`,
+      ] },
+      { id: 'terreno', icone: 'declive', pergunta: 'O meu jardim tem desníveis e passagens estreitas. Serve?', resposta: [
+        'Há modelos para relvados quase planos e modelos preparados para inclinações acentuadas. Para as passagens, conte com uma largura mínima de cerca de 1,2 m. Confirmamos tudo na visita.',
+        `Para uma primeira ideia, veja <a href="${u('/escolher-robot/')}">qual robot escolher</a>.`,
+      ] },
+    ],
+  },
+  {
+    id: 'dia-a-dia', titulo: 'No dia a dia', icone: 'sol',
+    perguntas: [
+      { id: 'chuva', icone: 'chuva', pergunta: 'Pode trabalhar à chuva?', resposta: ['Pode. O mau tempo, no entanto, pode prejudicar a receção do satélite nos modelos sem fio.'] },
+      { id: 'relva-cortada', icone: 'relva', pergunta: 'Tenho de apanhar a relva cortada?', resposta: ['Não. Os pedaços são tão finos que ficam no chão, servindo de adubo.'] },
+      { id: 'seguranca', icone: 'escudo', pergunta: 'É seguro com crianças e animais?', resposta: ['Programe o corte para horas em que não haja crianças, outras pessoas ou animais no relvado: as lâminas podem ferir. No entanto, se alguém levantar ou tombar o robot, as lâminas param automaticamente.'] },
+      { id: 'roubo', icone: 'cadeado', pergunta: 'E se o roubarem?', resposta: ['Sem o código PIN, o robot não pode ser usado, e há um alarme. Certos modelos têm também GeoFence, que avisa quando o robot sai da zona definida.'] },
+      { id: 'noite', icone: 'lua', pergunta: 'Pode cortar de noite?', resposta: [
+        'Há modelos com infravermelhos, que detetam obstáculos mesmo no escuro. Noutros, a câmara deixa de os detetar quando falta a luz.',
+        'Para proteger os ouriços e outros animais noturnos, aconselhamos cortar de dia.',
+      ] },
+    ],
+  },
+  {
+    id: 'manter', titulo: 'Manutenção e garantia', icone: 'chave',
+    perguntas: [
+      { id: 'manutencao', icone: 'escova', pergunta: 'Que manutenção precisa?', resposta: ['Pouca: limpeza regular, sobretudo das rodas e da parte de baixo, e lâminas novas quando estiverem gastas. Uma vez por ano, aconselhamos uma revisão, que fazemos no local da instalação ou na nossa oficina.'] },
+      { id: 'inverno', icone: 'neve', pergunta: 'O que faço no inverno?', resposta: [
+        'Se parar o corte, limpe o robot, carregue a bateria por completo e desligue-o. Depois, arrume-o num sítio seco e fechado, acima de 0 °C, com a estação de carga e o transformador.',
+        'Em alguns modelos, parte da estação pode ficar na rua: confirme no manual ou pergunte-nos. O fio, se existir, não precisa de sair do chão.',
+        'É também a melhor altura para a revisão anual: marque connosco e tenha o robot pronto para a primavera.',
+      ] },
+      { id: 'avaria', icone: 'alerta', pergunta: 'E se o robot avariar?', resposta: ['Ligue-nos ou envie um email com o modelo e o que está a acontecer. Normalmente, reparamos no local da instalação. Se for preciso, recolhemos o robot, reparamo-lo na nossa oficina e entregamo-lo depois. As condições da deslocação são combinadas antes.'] },
+      { id: 'garantia', icone: 'visto', pergunta: 'Que garantia tem?', resposta: [
+        `Três anos para uso doméstico e um ano para uso profissional, segundo a <a href="${POLITICA_GARANTIA}" target="_blank" rel="noopener">política de garantia da Husqvarna<span class="sr-only"> (novo separador)</span></a>. Guarde a fatura, siga o manual e faça a manutenção em oficinas autorizadas, com peças originais. O desgaste normal, como o das lâminas, não está incluído.`,
+        'Se tiver um problema, fale connosco. Os direitos que a lei dá aos consumidores mantêm-se sempre.',
+      ] },
+    ],
+  },
+];
+
+// Ícones de linha, numa grelha de 24 × 24
+const ICONES: Record<string, string> = {
+  lupa: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+  chave: '<path d="M14.5 6.5a4.2 4.2 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4.2 4.2 0 0 0 5.3-5.3L15 12l-3-3z"/>',
+  fio: '<rect x="4" y="5" width="16" height="14" rx="4" stroke-dasharray="3.2 2.8"/><path d="M9 14v-2M12 14v-3.5M15 14v-2"/>',
+  wifi: '<path d="M4 10a12 12 0 0 1 16 0M7 13.3a7.5 7.5 0 0 1 10 0"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/>',
+  declive: '<path d="M3 19h18L16 9l-4 5-3-3z"/><circle cx="7" cy="6.5" r="1.8"/>',
+  chuva: '<path d="M7 14a4 4 0 0 1 .4-8 5.2 5.2 0 0 1 9.9 1.3A3.4 3.4 0 0 1 17 14z"/><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/>',
+  relva: '<path d="M4 20h16M7 20c0-4-1-6.5-3-8.5M10.5 20c0-6 .5-9.5 2-13M14 20c0-4 1-7 4-9.5"/>',
+  escudo: '<path d="M12 3.5l7 2.5v5.5c0 4.3-2.8 7.3-7 9-4.2-1.7-7-4.7-7-9V6z"/><path d="M12 14.8s-3-1.7-3-3.7a1.6 1.6 0 0 1 3-.7 1.6 1.6 0 0 1 3 .7c0 2-3 3.7-3 3.7z"/>',
+  cadeado: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>',
+  lua: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M17 4v3M15.5 5.5h3"/>',
+  escova: '<path d="M12 3.5s5.5 6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.3 2.5"/>',
+  neve: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.8 4.5L12 6.7l2.2-2.2M9.8 19.5l2.2-2.2 2.2 2.2"/>',
+  alerta: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  visto: '<circle cx="12" cy="9.5" r="6"/><path d="M9.5 9.6l1.8 1.8 3.3-3.5M8.5 14.5L7 21l5-2.5 5 2.5-1.5-6.5"/>',
+  telefone: '<path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.6 5.5a2 2 0 0 1 2-2z"/>',
+  email: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+};
+const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[nome]}</svg>`;
+---
+<Base titulo="Perguntas frequentes sobre robots corta-relva" descricao="Fio ou sem fio, Wi-Fi, chuva, segurança, inverno, revisão, avarias e garantia: respostas às dúvidas mais comuns sobre os robots corta-relva Husqvarna Automower®.">
+  <section class="hero pf-topo">
+    <div class="wrap">
+      <h1>Perguntas frequentes</h1>
+      <p>Tudo o que costumam perguntar-nos sobre robots corta-relva, em respostas curtas.</p>
+    </div>
+    <svg class="pf-cena" viewBox="0 0 420 150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="pf-robot" transform="translate(150 22) scale(2.15)" stroke-width="1.7">
+        <path d="M7.5 49.5C7.5 40.5 12 34.3 20 33.3l14.5-.8C46.5 32.5 55.5 38 56.5 48v1.5q0 2.5-2.5 2.5H10Q7.5 52 7.5 49.5z" />
+        <path d="M26.5 31.5l6-.35" />
+        <path d="M47.5 43h7.7" />
+        <circle cx="17.5" cy="50.1" r="5.6" fill="currentColor" stroke="none" />
+        <path d="M44 52a4 3.7 0 0 0 8 0z" fill="currentColor" stroke="none" />
+      </g>
+      <path stroke-width="3" d="M0 143h420" />
+      <path stroke-width="2.6" d="M292 143c0-14 2-24 8-34M304 143c0-18-3-28-9-38M318 143c0-12 3-22 10-30M332 143c0-17-2-26-8-35M346 143c0-14 3-24 9-33M360 143c0-18-3-27-8-36M374 143c0-12 3-22 10-31M388 143c0-16-2-25-7-34M402 143c0-13 3-22 8-31" />
+    </svg>
+  </section>
+
+  <div class="wrap pf" data-sem-anim>
+    <nav class="pf-temas" aria-label="Temas">
+      {temas.map((t) => (
+        <a href={'#' + t.id}><span class="pf-icone" set:html={icone(t.icone)} /><span><b>{t.titulo}</b><small>{t.perguntas.length} perguntas</small></span></a>
+      ))}
+    </nav>
+
+    <div class="pf-corpo">
+      <div class="pf-grupos">
+        {temas.map((t) => (
+          <section class="pf-grupo" id={t.id} aria-labelledby={'titulo-' + t.id}>
+            <h2 id={'titulo-' + t.id}>{t.titulo}</h2>
+            {t.perguntas.map((p) => (
+              <details class="pf-item" id={p.id} name="perguntas">
+                <summary>
+                  <span class="pf-icone" set:html={icone(p.icone)} />
+                  <h3>{p.pergunta}</h3>
+                  <span class="pf-sinal" aria-hidden="true"></span>
+                </summary>
+                <div class="pf-resposta">{p.resposta.map((r) => <p set:html={r} />)}</div>
+              </details>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <aside class="pf-ajuda" aria-label="Falar connosco">
+        <h2>Ficou com dúvidas?</h2>
+        <p>Diga-nos como é o seu jardim e ajudamos a escolher.</p>
+        <a class="pf-contacto" href={'tel:' + contactos.telefoneLigacao}><Fragment set:html={icone('telefone')} /><span>{contactos.telefone}<small>{contactos.telefoneNota}</small></span></a>
+        <a class="pf-contacto pf-email" href={'mailto:' + contactos.email}><Fragment set:html={icone('email')} /><span>{contactos.email}</span></a>
+        <a class="pf-botao" href={u('/orcamento/')}>Pedir Orçamento</a>
+        <a class="pf-ligacao" href={u('/escolher-robot/')}>Qual robot escolher?</a>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const itens = Array.from(document.querySelectorAll<HTMLDetailsElement>('.pf-item'));
+    // Só uma resposta aberta de cada vez. O atributo "name" já o faz nos browsers recentes; isto cobre os mais antigos.
+    itens.forEach((item) => item.addEventListener('toggle', () => {
+      if (item.open) itens.forEach((outro) => { if (outro !== item) outro.open = false; });
+    }));
+    // Uma ligação direta para uma pergunta (ex.: /perguntas-frequentes/#inverno) abre-a logo
+    const abrir = () => {
+      const alvo = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (alvo instanceof HTMLDetailsElement) { alvo.open = true; alvo.scrollIntoView(); }
+    };
+    window.addEventListener('hashchange', abrir);
+
+    // Os temas ficam fixos por baixo da faixa da campanha (quando existe) e o tema que se está a ler fica destacado
+    const pagina = document.querySelector<HTMLElement>('.pf')!;
+    const barra = document.querySelector<HTMLElement>('.pf-temas')!;
+    const ligacoes = Array.from(barra.querySelectorAll('a'));
+    const grupos = ligacoes.map((a) => document.getElementById(a.hash.slice(1))!);
+    const faixa = document.querySelector<HTMLElement>('.banner');
+    let topo = 0;
+    const acompanhar = () => {
+      const presa = getComputedStyle(barra).position === 'sticky' && barra.getBoundingClientRect().top <= topo + 1;
+      barra.classList.toggle('presa', presa);
+      const linha = topo + 140;
+      const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let atual = noFim ? grupos.length - 1 : 0;
+      if (!noFim) grupos.forEach((g, i) => { if (g.getBoundingClientRect().top <= linha) atual = i; });
+      ligacoes.forEach((a, i) => { if (presa && i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    const medir = () => {
+      topo = faixa?.offsetHeight ?? 0;
+      pagina.style.setProperty('--pf-topo', topo + 'px');
+      // a barra guarda a altura dos cartões grandes: ao encolher, a página não salta
+      barra.classList.add('a-medir');
+      barra.classList.remove('presa');
+      barra.style.minHeight = '';
+      barra.style.minHeight = barra.offsetHeight + 'px';
+      barra.classList.remove('a-medir');
+      acompanhar();
+    };
+    window.addEventListener('scroll', acompanhar, { passive: true });
+    window.addEventListener('resize', medir);
+    document.fonts?.ready.then(medir);
+    medir();
+    abrir();
+  </script>
+
+  <style>
+/* topo verde, com o robot a cortar a relva */
+.hero.pf-topo { position: relative; overflow: hidden; padding: 3.5rem 0 7rem; background: linear-gradient(120deg, #0f2a20 0%, var(--verde) 55%, #24594a 100%); }
+.pf-topo .wrap { position: relative; z-index: 1; }
+.pf-topo h1 { margin-bottom: .75rem; }
+.pf-topo p { max-width: 34rem; margin: 0; font-size: 1.125rem; }
+.pf-cena { position: absolute; right: max(1.5rem, calc(50% - 38rem)); bottom: 3.9rem; width: min(27rem, 38vw); color: #fff; opacity: .38; }
+@media (prefers-reduced-motion: no-preference) {
+  .pf-robot { animation: pf-chega 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes pf-chega { from { transform: translate(-40px, 22px) scale(2.15); opacity: 0; } to { transform: translate(150px, 22px) scale(2.15); opacity: 1; } }
+}
+
+/* temas: cartões que sobem para cima do topo */
+.wrap.pf { position: relative; z-index: 2; margin-top: -3.9rem; padding-top: 0; }
+.wrap.pf { --pf-barra: 4.25rem; }
+.pf-temas { position: sticky; top: var(--pf-topo, 0px); z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; pointer-events: none; }
+.pf-temas:not(.presa) { align-items: stretch; }
+.pf-temas a { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1.25rem 1.4rem; color: var(--tinta); text-decoration: none; background: #fff; border: 1px solid var(--linha); border-radius: 16px; box-shadow: 0 14px 30px -14px rgba(15, 42, 32, .35); transition: transform .2s ease-out, border-color .2s; }
+.pf-temas b { display: block; font-family: var(--f-sub); font-size: 1.0625rem; line-height: 1.3; }
+.pf-temas small { color: var(--cinza); font-size: .8438rem; }
+.pf-icone { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--verde); background: #e8f0eb; border-radius: 12px; transition: background .2s; }
+.pf-icone :global(svg) { width: 1.5rem; height: 1.5rem; }
+.pf-temas .pf-icone { width: 3.25rem; height: 3.25rem; background: var(--banner-fundo); border-radius: 14px; }
+.pf-temas .pf-icone :global(svg) { width: 1.75rem; height: 1.75rem; }
+@media (hover: hover) { .pf-temas:not(.presa) a:hover { transform: translateY(-3px); } .pf-temas a:hover { border-color: var(--verde); } }
+/* fixos ao descer a página: mais baixos, sobre uma barra branca a toda a largura */
+.pf-temas.presa::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--pf-barra); background: #fff; box-shadow: 0 0 0 100vmax #fff, 0 8px 20px rgba(15, 42, 32, .5); clip-path: inset(0 -100vmax); pointer-events: auto; }
+.pf-temas.presa::after { content: ''; position: absolute; inset: var(--pf-barra) 0 auto; height: 1px; background: var(--linha); box-shadow: 0 0 0 100vmax var(--linha); clip-path: inset(0 -100vmax); }
+.pf-temas.presa a { height: calc(var(--pf-barra) - 1.25rem); margin-top: .625rem; gap: .7rem; padding: 0 1rem 0 .5rem; border-width: 1.5px; border-radius: 12px; box-shadow: none; }
+.pf-temas.presa b { font-size: .9688rem; }
+.pf-temas.presa small { display: none; }
+.pf-temas.presa .pf-icone { width: 2.1rem; height: 2.1rem; background: #e8f0eb; border-radius: 9px; }
+.pf-temas.presa .pf-icone :global(svg) { width: 1.25rem; height: 1.25rem; }
+.pf-temas.presa a[aria-current] { color: #fff; background: var(--verde); border-color: var(--verde); }
+.pf-temas.presa a[aria-current] .pf-icone { color: var(--verde); background: var(--banner-fundo); }
+.pf-temas.a-medir, .pf-temas.a-medir * { transition: none; }
+@media (max-height: 480px) { .pf-temas { position: static; } } /* telemóvel deitado: não roubar altura à leitura */
+
+.pf-corpo { display: grid; gap: 2.5rem; margin-top: 3rem; }
+.pf-grupos { display: grid; gap: 2.75rem; min-width: 0; }
+.pf-grupo { display: grid; gap: .75rem; min-width: 0; scroll-margin-top: calc(var(--pf-topo, 0px) + var(--pf-barra) - 3rem); } /* o html já desconta 4,5rem */
+.wrap.pf h2 { margin: 0 0 .35rem; font-size: 1.5rem; }
+
+/* perguntas */
+.pf-item { background: #fff; border: 1.5px solid var(--linha); border-radius: 16px; scroll-margin-top: calc(var(--pf-topo, 0px) + var(--pf-barra) - 3rem); transition: border-color .2s, box-shadow .2s; }
+.pf-item summary { display: flex; align-items: center; gap: 1rem; padding: .85rem 1.1rem .85rem .9rem; border-radius: 14px; cursor: pointer; list-style: none; }
+.pf-item summary::-webkit-details-marker { display: none; }
+.pf-item h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.pf-sinal { position: relative; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #f1f5f2; transition: background .2s; }
+.pf-sinal::before, .pf-sinal::after { content: ''; position: absolute; top: 50%; left: 50%; width: .8rem; height: 2px; margin: -1px 0 0 -.4rem; background: var(--verde); border-radius: 2px; transition: transform .25s, background .2s; }
+.pf-sinal::after { transform: rotate(90deg); }
+.pf-item[open] { border-color: var(--verde); box-shadow: 0 16px 32px -18px rgba(22, 58, 45, .45); }
+.pf-item[open] .pf-icone { background: var(--banner-fundo); }
+.pf-item[open] .pf-sinal { background: var(--verde); }
+.pf-item[open] .pf-sinal::before { background: #fff; }
+.pf-item[open] .pf-sinal::after { background: #fff; transform: rotate(0); }
+@media (hover: hover) { .pf-item:not([open]):hover { border-color: #9fb8ab; } }
+.pf-resposta { padding: 0 3.9rem .7rem 4.65rem; }
+.pf-resposta p { margin: 0 0 .7rem; color: var(--cinza); }
+.pf-resposta :global(a) { color: var(--verde); font-weight: 600; }
+/* abertura suave, nos browsers que a suportam; nos outros abre logo */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .pf-item { interpolate-size: allow-keywords; }
+    .pf-item::details-content { height: 0; overflow: hidden; transition: height .28s ease, content-visibility .28s allow-discrete; }
+    .pf-item[open]::details-content { height: auto; }
+  }
+}
+
+/* painel de ajuda */
+.pf-ajuda { position: relative; overflow: hidden; display: grid; gap: .8rem; align-content: start; padding: 1.7rem 1.6rem; color: #fff; background: linear-gradient(160deg, #1d4a39 0%, var(--verde) 60%, #0f2a20 100%); border-radius: 18px; }
+.pf-ajuda::after { content: ''; position: absolute; right: -5rem; top: -5rem; width: 12rem; height: 12rem; border: 2px solid rgba(245, 179, 1, .25); border-radius: 50%; pointer-events: none; }
+.wrap.pf .pf-ajuda h2 { margin: 0; color: #fff; font-size: 1.3rem; }
+.pf-ajuda p { margin: 0 0 .3rem; color: #cfe0d7; font-size: .9375rem; line-height: 1.5; }
+.pf-ajuda a { color: #fff; font-family: var(--f-sub); }
+.pf-ajuda :focus-visible { outline-color: #fff; }
+.pf-contacto { display: flex; align-items: center; gap: .7rem; min-width: 0; font-weight: 700; text-decoration: none; }
+.pf-contacto span { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.pf-contacto small { display: block; color: #a9c2b6; font-weight: 400; font-size: .75rem; }
+.pf-contacto :global(svg) { flex: none; width: 1.4rem; height: 1.4rem; color: var(--banner-fundo); }
+.pf-email { font-size: .875rem; }
+.pf-ajuda .pf-botao { margin-top: .5rem; padding: .8rem 1rem; color: var(--verde); font-weight: 700; text-align: center; text-decoration: none; background: var(--banner-fundo); border-radius: 8px; transition: background .2s; }
+.pf-ajuda .pf-botao:hover { background: #ffc72e; }
+.pf-ligacao { padding: .35rem 0; font-weight: 600; font-size: .9375rem; text-align: center; }
+
+@media (min-width: 1000px) {
+  .pf-corpo { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; align-items: start; }
+  .pf-ajuda { position: sticky; top: calc(var(--pf-topo, 0px) + var(--pf-barra) + 1.5rem); margin-top: 2.7rem; }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .pf-ajuda { grid-template-columns: 1fr 1fr; }
+  .pf-ajuda h2, .pf-ajuda p { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .hero.pf-topo { padding: 2.25rem 0 9.5rem; }
+  .pf-topo p { font-size: 1rem; }
+  .pf-cena { right: 1.25rem; bottom: 4.2rem; width: 15rem; }
+  .wrap.pf { margin-top: -4.2rem; padding-bottom: 3rem; }
+  .pf-temas { gap: .5rem; }
+  .pf-temas a { flex-direction: column; gap: .55rem; padding: .9rem .4rem .8rem; text-align: center; }
+  .pf-temas .pf-icone { width: 2.75rem; height: 2.75rem; }
+  .pf-temas b { font-size: .8438rem; }
+  .pf-temas small { display: none; }
+  .wrap.pf { --pf-barra: 3.9rem; }
+  .pf-temas.presa a { justify-content: center; margin-top: .5rem; height: calc(var(--pf-barra) - 1rem); padding: 0 .3rem; }
+  .pf-temas.presa b { font-size: .8125rem; line-height: 1.2; }
+  .pf-temas.presa .pf-icone { display: none; }
+  .pf-corpo { margin-top: 2rem; }
+  .pf-grupos { gap: 2.25rem; }
+  .pf-item summary { gap: .75rem; padding: .7rem .8rem .7rem .7rem; }
+  .pf-item h3 { font-size: 1rem; }
+  .pf-item .pf-icone { width: 2.5rem; height: 2.5rem; }
+  .pf-resposta { padding: .1rem 1rem .5rem; }
+}
+  </style>
+</Base>

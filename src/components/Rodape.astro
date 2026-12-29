@@ -88,7 +88,7 @@ const intervalo = (p: [string, string][]) => p.map(([a, f]) => `${a}–${f}`);
   <div class="rodape-base">
     <div class="wrap rodape-base-linha">
       <p>© {ano} Promaquinas. Todos os direitos reservados.</p>
-      <nav aria-label="Informação legal">
+      <nav aria-label="Ajuda e informação legal">
         <ul class="legais">
           {legais.map((l) => <li><a href={u(l.href)}>{l.texto}</a></li>)}
           <li class="legais-lr"><a class="livro-reclamacoes" href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener" aria-label="Livro de Reclamações Eletrónico (abre num novo separador)"><img src={u('/imagens/livro-reclamacoes.svg')} alt="Livro de Reclamações" width="125" height="50" /></a></li>
