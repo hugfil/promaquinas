@@ -149,16 +149,15 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
     };
     window.addEventListener('hashchange', abrir);
 
-    // Os temas ficam fixos por baixo da faixa da campanha (quando existe) e o tema que se está a ler fica destacado
-    const pagina = document.querySelector<HTMLElement>('.pf')!;
+    // Os temas ficam fixos por baixo do topo ou da faixa da campanha (quando estão à vista) e o tema que se está a ler fica destacado
     const barra = document.querySelector<HTMLElement>('.pf-temas')!;
     const ligacoes = Array.from(barra.querySelectorAll('a'));
     const grupos = ligacoes.map((a) => document.getElementById(a.hash.slice(1))!);
-    const faixa = document.querySelector<HTMLElement>('.banner');
-    let topo = 0;
+    let topo = 0; // parte do cimo do ecrã já ocupada (Base.astro)
+    let folga = 0; // maior enquanto a barra ainda vai a caminho do sítio novo
     let aberta: HTMLDetailsElement | null = null; // última pergunta aberta, enquanto estiver à vista
     const acompanhar = () => {
-      const presa = getComputedStyle(barra).position === 'sticky' && barra.getBoundingClientRect().top <= topo + 1;
+      const presa = getComputedStyle(barra).position === 'sticky' && barra.getBoundingClientRect().top <= Math.max(topo, folga) + 1;
       barra.classList.toggle('presa', presa);
       const linha = topo + 140;
       const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
@@ -172,9 +171,15 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
       }
       ligacoes.forEach((a, i) => { if (presa && i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
+    const lerTopo = () => {
+      folga = topo;
+      topo = parseFloat(document.documentElement.style.getPropertyValue('--topo-fixo')) || 0;
+      acompanhar();
+      setTimeout(() => { folga = 0; acompanhar(); }, 300);
+    };
+    document.addEventListener('topo-fixo', lerTopo);
     const medir = () => {
-      topo = faixa?.offsetHeight ?? 0;
-      pagina.style.setProperty('--pf-topo', topo + 'px');
+      lerTopo();
       // a barra guarda a altura dos cartões grandes: ao encolher, a página não salta
       barra.classList.add('a-medir');
       barra.classList.remove('presa');
@@ -233,7 +238,7 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
 /* temas: cartões que sobem para cima do topo */
 .wrap.pf { position: relative; z-index: 2; margin-top: -3.9rem; padding-top: 0; }
 .wrap.pf { --pf-barra: 4.25rem; }
-.pf-temas { position: sticky; top: var(--pf-topo, 0px); z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; pointer-events: none; }
+.pf-temas { position: sticky; top: var(--topo-fixo, 0px); transition: top .22s ease-out; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; pointer-events: none; }
 .pf-temas:not(.presa) { align-items: stretch; }
 .pf-temas a { position: relative; pointer-events: auto; display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1.25rem 1.4rem; color: var(--tinta); text-decoration: none; background: #fff; border: 1px solid var(--linha); border-radius: 16px; box-shadow: 0 14px 30px -14px rgba(15, 42, 32, .35); transition: transform .2s ease-out, border-color .2s; }
 .pf-temas b { display: block; font-family: var(--f-sub); font-size: 1.0625rem; line-height: 1.3; }
@@ -258,11 +263,11 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
 
 .pf-corpo { display: grid; gap: 2.5rem; margin-top: 3rem; }
 .pf-grupos { display: grid; gap: 2.75rem; min-width: 0; }
-.pf-grupo { display: grid; gap: .75rem; min-width: 0; scroll-margin-top: calc(var(--pf-topo, 0px) + var(--pf-barra) - 3rem); } /* o html já desconta 4,5rem */
+.pf-grupo { display: grid; gap: .75rem; min-width: 0; scroll-margin-top: calc(var(--topo-fixo, 0px) + var(--pf-barra) - 3rem); } /* o html já desconta 4,5rem */
 .wrap.pf h2 { margin: 0 0 .35rem; font-size: 1.5rem; }
 
 /* perguntas */
-.pf-item { background: #fff; border: 1.5px solid var(--linha); border-radius: 16px; scroll-margin-top: calc(var(--pf-topo, 0px) + var(--pf-barra) - 3rem); transition: border-color .2s, box-shadow .2s; }
+.pf-item { background: #fff; border: 1.5px solid var(--linha); border-radius: 16px; scroll-margin-top: calc(var(--topo-fixo, 0px) + var(--pf-barra) - 3rem); transition: border-color .2s, box-shadow .2s; }
 .pf-item summary { display: flex; align-items: center; gap: 1rem; padding: .85rem 1.1rem .85rem .9rem; border-radius: 14px; cursor: pointer; list-style: none; }
 .pf-item summary::-webkit-details-marker { display: none; }
 .pf-item h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.0625rem; line-height: 1.4; }
@@ -305,7 +310,7 @@ const icone = (nome: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fil
 
 @media (min-width: 1000px) {
   .pf-corpo { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; align-items: start; }
-  .pf-ajuda { position: sticky; top: calc(var(--pf-topo, 0px) + var(--pf-barra) + 1.5rem); margin-top: 2.7rem; }
+  .pf-ajuda { position: sticky; top: calc(var(--topo-fixo, 0px) + var(--pf-barra) + 1.5rem); margin-top: 2.7rem; }
 }
 @media (min-width: 640px) and (max-width: 999px) {
   .pf-ajuda { grid-template-columns: 1fr 1fr; }

@@ -153,6 +153,79 @@ const nav = [
         // Ao voltar atrás no browser, a página pode reaparecer com o menu aberto
         window.addEventListener('pageshow', () => mudarMenu(false));
       }
+      // Em ecrãs grandes o topo fica sempre fixo, mais baixo. Nos pequenos esconde-se ao descer e reaparece ao subir.
+      // Enquanto está à vista, toma o lugar da faixa da campanha.
+      // --topo-fixo diz às páginas com barras próprias (perguntas, comparador) quanto do cimo do ecrã está ocupado.
+      if (topo) {
+        const raiz = document.documentElement;
+        const faixa = document.querySelector<HTMLElement>('.banner');
+        const COMPACTO = 60; // altura à vista em ecrãs grandes, depois de sair do início da página
+        let alturaFaixa = 0, altura = 0, corte = 0, anterior = 0, soma = 0, parado = 0, pendente = false;
+        let preso = false, aVista = false, sempre = false;
+        const noMenu = () => topo.classList.contains('menu-aberto') || !!topo.querySelector(':focus-visible');
+        const avisar = () => {
+          const ocupado = (sempre || (preso && aVista) ? altura - corte : alturaFaixa) + 'px';
+          if (raiz.style.getPropertyValue('--topo-fixo') === ocupado) return;
+          raiz.style.setProperty('--topo-fixo', ocupado);
+          document.dispatchEvent(new Event('topo-fixo'));
+        };
+        const soltar = () => {
+          preso = aVista = false;
+          topo.classList.remove('topo-preso', 'topo-a-vista', 'topo-anima');
+          raiz.classList.remove('sem-faixa');
+        };
+        const mostrar = (sim: boolean) => { aVista = sim; topo.classList.toggle('topo-a-vista', sim); };
+        const taparFaixa = (y: number) => raiz.classList.toggle('sem-faixa', (sempre || aVista) && y > alturaFaixa);
+        const passo = () => {
+          pendente = false;
+          const y = Math.min(Math.max(window.scrollY, 0), raiz.scrollHeight - window.innerHeight); // sem o "elástico" do iPhone
+          const desvio = y - anterior;
+          anterior = y;
+          const passou = y > alturaFaixa + altura;
+          if (sempre) {
+            // A altura nunca muda: o que sobra fica acima do ecrã (CSS) e só o conteúdo acompanha, de 0 a 1
+            topo.style.setProperty('--topo-p', String(corte ? Math.min(Math.max((y - alturaFaixa) / corte, 0), 1) : 0));
+            topo.classList.toggle('topo-sombra', y > alturaFaixa + corte);
+            taparFaixa(y);
+          } else if (y <= 0) soltar();
+          else if (!preso && passou && !topo.classList.contains('menu-aberto')) { // com o menu aberto, segue com a página
+            preso = true;
+            topo.classList.add('topo-preso');
+            void topo.offsetHeight; // começa escondido, sem animação
+            topo.classList.add('topo-anima');
+            soma = 0;
+          } else if (preso) {
+            soma = Math.sign(desvio) === Math.sign(soma) ? soma + desvio : desvio;
+            if (performance.now() < parado) soma = 0;
+            if (!passou || soma < -12) mostrar(true);
+            else if (soma > 8 && !noMenu()) mostrar(false);
+            taparFaixa(y);
+          }
+          avisar();
+        };
+        const medirTopo = () => {
+          soltar();
+          alturaFaixa = faixa?.offsetHeight ?? 0;
+          altura = topo.offsetHeight;
+          sempre = window.innerWidth >= 900;
+          corte = sempre && altura > COMPACTO && altura < 100 ? altura - COMPACTO : 0;
+          topo.classList.toggle('topo-sempre', sempre);
+          topo.classList.remove('topo-sombra');
+          topo.style.setProperty('--topo-corte', corte + 'px');
+          anterior = window.scrollY;
+          passo();
+        };
+        window.addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(passo); } }, { passive: true });
+        let largura = window.innerWidth;
+        window.addEventListener('resize', () => { if (window.innerWidth !== largura) { largura = window.innerWidth; medirTopo(); } });
+        // saltos dentro da página e perguntas a abrir: o topo fica como está, para não tapar o destino
+        document.addEventListener('click', (e) => {
+          if ((e.target as Element).closest?.('main a[href*="#"], summary')) parado = performance.now() + 1000;
+        }, true);
+        // com o teclado, o topo aparece quando o foco lá chega
+        topo.addEventListener('focusin', () => { if (preso && noMenu()) { mostrar(true); taparFaixa(window.scrollY); avisar(); } });
+        medirTopo();
+      }
       // Animações de entrada ao fazer scroll e parallax suave no topo (desligados com "reduzir movimento")
       const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduzir && 'IntersectionObserver' in window) {
