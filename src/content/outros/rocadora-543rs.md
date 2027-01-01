@@ -115,4 +115,4 @@ O eficaz filtro de ar torna a manutenção mais barata.
 
 ## Opções
 
-- Opção [553RS](../rocadora-553rs) (a mais potente, 50,6 cc) por 629 €
+- Opção [553RS](../rocadora-553rs) (a mais potente, 50,6 cc)

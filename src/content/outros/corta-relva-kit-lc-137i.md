@@ -66,4 +66,4 @@ Um saco de recolha concebido para manter a poeira dentro do saco, impedindo-a de
 - **Capacidade do saco coletor**: 50 litros
 
 ## Opções
-Opção LC142iS por 639 €: 42 cm e autopropulsado
+Opção LC142iS: 42 cm e autopropulsado

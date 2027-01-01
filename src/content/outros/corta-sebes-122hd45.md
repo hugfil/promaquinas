@@ -80,4 +80,4 @@ A poderosa **lâmina de corte de dois gumes de 45cm** do 122 HD45, por sua vez, 
 
 ## Opção
 
-- Opção 122HD60 (lâmina de 60 cm e punho giratório) por mais 40 €
+- Opção 122HD60 (lâmina de 60 cm e punho giratório)

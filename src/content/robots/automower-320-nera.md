@@ -69,6 +69,6 @@ O Husqvarna® Automower® 320 NERA é um corta-relva robótico com tecnologia EP
 
 ## Não tem cobertura Wi-Fi em todo o seu jardim?
 
-Sem problema. Adicione o módulo de conectividade 2G + 4G por apenas 99€ durante a compra do robot e enviaremos o seu Automower® 320 NERA com o módulo já instalado, pronto para conectividade móvel sem necessidade de cobertura Wi-Fi em toda a área de corte.
+Sem problema. Pode pedir o seu Automower® 320 NERA com o módulo de conectividade 2G + 4G, que funciona pela rede móvel e dispensa a cobertura Wi-Fi em toda a área de corte. O preço do módulo é confirmado no orçamento.
 
 Este corta-relva robótico sem fios para relvados até 3300 m² destaca-se por combinar EPOS, limites virtuais, diversos padrões de corte e gestão através do Automower® Connect. É uma solução particularmente interessante para jardins extensos com boa cobertura Wi-Fi em toda a área do relvado, onde se pretende eliminar o fio perimetral.
