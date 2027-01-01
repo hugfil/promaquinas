@@ -3,7 +3,7 @@ nome: "Automower® 310E NERA"
 gama: "Jardins médios"
 resumo: "Para jardins até 1000 m² que combina EdgeCut, navegação por GPS e a liberdade de escolher o tipo de instalação."
 imagem: "/imagens/automower-310e-nera-000.jpg"
-galeria: ["/imagens/automower-310e-nera-000.jpg", "/imagens/automower-310e-nera-001.jpg", "/imagens/automower-310e-nera-002.jpg", "/imagens/automower-310e-nera-003.webp"]
+galeria: ["/imagens/automower-310e-nera-000.jpg", "/imagens/automower-310e-nera-001.jpg", "/imagens/automower-310e-nera-002.jpg"]
 areaMaxima: 1000
 decliveMaximo: 35
 ligacao: ["Bluetooth", "Wi-Fi"]

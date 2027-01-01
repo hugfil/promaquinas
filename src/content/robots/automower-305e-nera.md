@@ -3,7 +3,7 @@ nome: "Automower® 305E NERA"
 gama: "Jardins pequenos"
 resumo: "Para jardins até 600 m², combina EdgeCut, controlo inteligente e a liberdade de escolher o tipo de instalação."
 imagem: "/imagens/automower-305e-nera-001.jpg"
-galeria: ["/imagens/automower-305e-nera-001.jpg", "/imagens/automower-305e-nera-002.jpg", "/imagens/automower-305e-nera-003.jpg", "/imagens/automower-305e-nera-004.jpg", "/imagens/automower-305e-nera-005.jpg"]
+galeria: ["/imagens/automower-305e-nera-001.jpg", "/imagens/automower-305e-nera-002.jpg", "/imagens/automower-305e-nera-004.jpg", "/imagens/automower-305e-nera-005.jpg"]
 areaMaxima: 600
 decliveMaximo: 30
 ligacao: ["Bluetooth", "Wi-Fi"]

@@ -9,7 +9,7 @@ imagem: "/imagens/rocadora-553rs-000.jpg"
 destaque: false
 ordem: 92
 destaques:
-  - "45,7 cm³ | Cilindrada"
+  - "50,6 cm³ | Cilindrada"
   - "2,3 kW | Potência"
   - "8,4 kg | Peso (sem corte)"
 caracteristicas:
