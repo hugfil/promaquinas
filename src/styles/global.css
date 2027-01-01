@@ -131,6 +131,17 @@ header.topo nav a.nav-cta[aria-current] { color: var(--verde); background: #fff;
 .js header.topo nav a.nav-ligar[hidden] { display: none; }
 .nav-ligar .ponto-aberto, .ligar-agora .ponto-aberto { display: inline-block; margin-left: .35rem; vertical-align: .08em; }
 @media (min-width: 360px) and (max-width: 899px) { .js header.topo nav a.nav-cta { display: none; } } /* já está ao lado do botão do menu */
+/* Topo fixo em ecrãs grandes; nos pequenos esconde-se ao descer e reaparece ao subir (lógica em Base.astro) */
+.js header.topo.topo-sempre { position: sticky; top: calc(var(--topo-corte, 0px) * -1); z-index: 41; transition: box-shadow .2s; }
+.js header.topo.topo-sempre .wrap { transform: translateY(calc(var(--topo-corte, 0px) * var(--topo-p, 0) / 2)); }
+.js header.topo.topo-sempre .logo { transform: scale(calc(1 - .29 * var(--topo-p, 0))); transform-origin: 0 50%; }
+.js header.topo.topo-preso { position: sticky; top: 0; z-index: 41; transform: translateY(-101%); }
+.js header.topo.topo-anima { transition: transform .22s ease-out; }
+.js header.topo.topo-preso.topo-a-vista { transform: none; }
+.js header.topo:is(.topo-a-vista, .topo-sombra) { box-shadow: 0 6px 18px -8px rgba(15, 42, 32, .55); }
+.js .banner { transition: transform .22s ease-out; }
+.js.sem-faixa .banner { transform: translateY(-101%); }
+@media (prefers-reduced-motion: reduce) { .js header.topo:is(.topo-anima, .topo-sempre), .js .banner, .pf-temas, .cmp-nomes, .cmp-nomes :is(td, th) { transition: none !important; } }
 @media (prefers-reduced-motion: reduce) { .menu-botao path, .js header.topo nav { transition: none; } .menu-aberto .menu-relva-alta, .menu-aberto .menu-robot { animation: none; } }
 
 /* Hero */
