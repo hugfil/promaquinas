@@ -35,7 +35,8 @@ test.describe('ligar agora', () => {
 });
 
 test('"Voltar ao topo": contorno branco sobre os painéis verdes, amarelo só no fim', async ({ page }) => {
-  await page.setViewportSize(TELEMOVEL);
+  // ecrã baixo: o painel chega ao botão com ou sem a faixa da campanha no topo da página
+  await page.setViewportSize({ width: 390, height: 600 });
   for (const [caminho, painel] of [['/perguntas-frequentes/', '.pf-ajuda'], ['/orcamento/', '.orc-painel']]) {
     await page.goto(caminho);
     const botao = page.locator('#topo-voltar');

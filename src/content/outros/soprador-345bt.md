@@ -72,4 +72,4 @@ A velocidade do ventilador pode ser ajustada para facilitar o manuseamento.
 
 ## Opções
 
-- Opção 360BT (a mais potente) por 629 €: 30 N, 18 m³/min, 65,6 cc, 10,5 kg
+- Opção 360BT (a mais potente): 30 N, 18 m³/min, 65,6 cc, 10,5 kg

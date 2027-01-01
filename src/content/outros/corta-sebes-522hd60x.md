@@ -97,4 +97,4 @@ Dentes de corte afiados e resistentes para elevada produtividade e longa duraç�
 
 ## Opções
 
-- Opção 522HDR75X (lâmina de 75 cm) por mais 40 €
+- Opção 522HDR75X (lâmina de 75 cm)

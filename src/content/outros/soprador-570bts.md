@@ -101,4 +101,4 @@ A pega pode ser ajustada e dispõe de inserções de borracha para um agarrar ma
 
 ## Opções
 
-- Opção 580BT (a mais potente) por 899 €: 40 N, 26 m³/min, 75,6 cc, 11,8 kg
+- Opção 580BT (a mais potente): 40 N, 26 m³/min, 75,6 cc, 11,8 kg

@@ -82,5 +82,5 @@ Possui um guiador que se pode dobrar para que o transporte e a armazenagem sejam
 
 ## Opções
 
-- Opção LC 151S por 619 €: mais potente (166 cc) e 51 cm, com chassis em aço
-- Opção LC 253S por 739 €: mais potente (166 cc) e 53 cm, com chassis ABS
+- Opção LC 151S: mais potente (166 cc) e 51 cm, com chassis em aço
+- Opção LC 253S: mais potente (166 cc) e 53 cm, com chassis ABS

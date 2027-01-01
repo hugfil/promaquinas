@@ -35,4 +35,4 @@ A Husqvarna 540 XP® Mark III é uma motosserra a gasolina ágil e leve da class
 
 ## Opções
 
-- Opção a bateria T540i XP por 599 € (PVP antes 678,77 €): 1,8 kW, 2,5 kg, corrente .325" mini, 1,1 mm, lâmina de 30 cm, modo SavE™, à prova de água (IPX4), desempenho equivalente a 40 cc. Não inclui bateria e carregador.
+- Opção a bateria T540i XP: 1,8 kW, 2,5 kg, corrente .325" mini, 1,1 mm, lâmina de 30 cm, modo SavE™, à prova de água (IPX4), desempenho equivalente a 40 cc. Não inclui bateria e carregador.

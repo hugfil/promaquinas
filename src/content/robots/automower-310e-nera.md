@@ -24,19 +24,21 @@ ordem: 7
 
 O Husqvarna® Automower 310E NERA é um corta-relva robotizado para jardins até 1.000 m². Combina o EdgeCut, a navegação assistida por GPS e o controlo através do Automower® Connect, com a opção de instalação com fios tradicional ou instalação sem fios no perímetro, utilizando o EPOS.
 
-## Plug-in EPOS incluído na compra do robot
+## Instalação sem fio com o Plug-in EPOS
 
-Com o EPOS, pode criar limites virtuais e eliminar a necessidade de um fio de perímetro físico.
+Com o Plug-in EPOS, pode criar limites virtuais e eliminar a necessidade de um fio de perímetro físico.
 
 **Importante**: *Para utilizar o EPOS através da Husqvarna® Cloud, necessita de cobertura de internet Wi-Fi em todo o ambiente de trabalho*.
 
 **Não tem cobertura Wi-Fi em todo o seu jardim?**
 
-Não há problema. Compre o módulo de conectividade 2G + 4G por apenas 99€ que proporciona conectividade móvel sem necessidade de cobertura Wi-Fi em todo o ambiente de trabalho.
+Não há problema. Existe um módulo de conectividade 2G + 4G que proporciona conectividade móvel sem necessidade de cobertura Wi-Fi em todo o ambiente de trabalho.
+
+As condições do Plug-in EPOS e do módulo de conectividade são confirmadas no orçamento.
 
 ## Características em destaque
 
-- **Plug-in EPOS GRATUITO**.
+- **Compatível com o Plug-in EPOS**, para instalar sem fio.
 - **EdgeCut** reduz a necessidade de aparar as arestas manualmente.
 - **Instalação flexível** por meio de fio físico ou limites virtuais EPOS.
 - **Navegação assistida por GPS** para otimizar a manutenção do relvado.

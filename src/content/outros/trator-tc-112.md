@@ -130,4 +130,4 @@ Gancho de reboque Incluído para vários acessórios traseiros.
 
 ## Opções
 
-- Opção TC 215T, mais potente, por mais 1.700 €
+- Opção TC 215T, mais potente
