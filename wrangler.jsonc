@@ -1,0 +1,20 @@
+{
+  // A Cloudflare serve os ficheiros que o `npm run build` põe em dist/.
+  // Não precisa do adaptador @astrojs/cloudflare: o site continua estático.
+  "name": "promaquinas",
+  "compatibility_date": "2026-12-13",
+  // Vídeos para o Safari e compilação diária (ver os comentários no ficheiro)
+  "main": "./worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/videos/*"]
+  },
+  // Todos os dias às 00:05 UTC, para as campanhas começarem e terminarem sozinhas
+  "triggers": { "crons": ["5 0 * * *"] },
+  // Cada branch tem um endereço *.workers.dev próprio para ver antes de publicar
+  "preview_urls": true,
+  // Exigido pelo `wrangler preview` (branches que não são a main). Pode ficar vazio.
+  "previews": {}
+}
